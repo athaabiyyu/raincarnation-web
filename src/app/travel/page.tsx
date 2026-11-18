@@ -15,9 +15,9 @@ import { decodeHtml } from "@/utils/decode-html";
 import { formatRupiah, lowestPrice } from "@/utils/price";
 import { getRoutePairs } from "@/utils/route-pairs";
 
-const title = "Travel Malang per Kursi: Jadwal & Tarif | Raincarnation";
+const title = "Travel Malang, Batu, Surabaya & Juanda per Kursi | Raincarnation";
 const description =
-  "Travel Malang, Batu, Surabaya, Pandaan, dan Juanda per kursi. Jemput dan antar di titik yang ditentukan. Tarif termasuk tol dan parkir.";
+  "Travel Malang, Batu, Surabaya, Pandaan, dan Juanda. Tarif per orang sudah termasuk tol dan parkir. Jemput dan antar di titik yang ditentukan.";
 export const metadata: Metadata = {
   title,
   description,
@@ -33,8 +33,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/images/interior-armada.webp",
-        alt: "Interior armada Raincarnation yang bersih dan nyaman",
+        url: "/images/og-travel.jpg",
+        width: 1200,
+        height: 670,
+        alt: "Van travel Raincarnation di jalan dengan latar pegunungan",
       },
     ],
   },
@@ -48,6 +50,7 @@ async function loadRoutes(): Promise<Route[]> {
       "[TravelRegulerPage] Gagal mengambil rute dari CMS:",
       error
     );
+    if (process.env.NODE_ENV === "production") throw error;
     return [];
   }
 }
@@ -66,29 +69,30 @@ export default async function TravelRegulerPage() {
   // 1. Structured Data Utama (TransportationService / TravelAgency)
   const travelServiceLd = {
     "@context": "https://schema.org",
-    "@type": "TransportationService",
-    name: "Travel Malang Door to Door - Raincarnation",
+    "@type": "Service",
+    serviceType: "Travel per kursi",
+    name: "Travel Antar Kota per Kursi - Raincarnation",
     description,
     url: `${siteConfig.url}/travel`,
-    telephone: whatsapp ? `+${whatsapp}` : undefined,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Batu",
-      addressRegion: "Jawa Timur",
-      addressCountry: "ID",
-    },
     areaServed: [
       { "@type": "AdministrativeArea", name: "Kota Malang" },
       { "@type": "AdministrativeArea", name: "Kota Batu" },
       { "@type": "AdministrativeArea", name: "Kota Surabaya" },
-      { "@type": "AdministrativeArea", name: "Pandaan, Pasuruan" },
+      { "@type": "Place", name: "Pandaan" },
       { "@type": "Place", name: "Bandara Juanda, Sidoarjo" },
     ],
     provider: {
       "@type": "LocalBusiness",
       "@id": `${siteConfig.url}/#business`,
       name: siteConfig.name,
-      image: `${siteConfig.url}/images/interior-armada.webp`,
+      image: `${siteConfig.url}/images/og-travel.jpg`,
+      telephone: whatsapp ? `+${whatsapp}` : undefined,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Batu",
+        addressRegion: "Jawa Timur",
+        addressCountry: "ID",
+      },
     },
   };
 

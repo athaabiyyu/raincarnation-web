@@ -86,7 +86,7 @@ export default async function SewaMobilPage() {
 
      const serviceLd = {
           "@context": "https://schema.org",
-          "@type": "TransportationService",
+          "@type": "Service",
           name: "Sewa Mobil dengan Sopir atau Lepas Kunci - Raincarnation",
           serviceType: "Sewa mobil dengan sopir dan lepas kunci",
           description,

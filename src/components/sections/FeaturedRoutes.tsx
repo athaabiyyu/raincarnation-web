@@ -87,7 +87,7 @@ export default function FeaturedRoutes({
                     <div className="space-y-space-md md:space-y-space-lg">
                          {/* Filter & Search Section */}
                          {!onlyFeatured && (
-                              <div className="relative mx-auto w-full max-w-2xl">
+                              <div className="relative w-full">
                                    <div className="flex w-full items-center rounded-full border border-surface-container-high/40 bg-surface-container-lowest p-1.5 pl-5 shadow-sm transition-all duration-300 focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10 hover:shadow-md">
                                         <Search className="h-5 w-5 shrink-0 text-on-surface-variant/70" aria-hidden="true" />
 

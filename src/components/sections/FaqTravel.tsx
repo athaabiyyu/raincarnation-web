@@ -5,17 +5,16 @@ import { ChevronDown, HelpCircle } from "lucide-react";
 
 const faqs = [
      {
-          question: "Apa itu travel per kursi dan apa bedanya dengan sewa mobil?",
+          question: "Apa itu travel per kursi (travel reguler) dan apa bedanya dengan sewa mobil?",
           answer: "Travel per kursi atau biasa disebut travel reguler adalah layanan perjalanan antar kota yang dipesan per kursi dengan jadwal keberangkatan tetap, sehingga Anda berbagi mobil dengan penumpang lain dan membayar sesuai jumlah kursi. Kalau Anda butuh satu mobil penuh untuk rombongan, pilih layanan Sewa Mobil."
      },
      {
-          question: "Di mana titik penjemputan dan pengantaran travel Anda?",
-          answer:
-               "Penjemputan dan pengantaran travel dilakukan di titik yang telah ditentukan di Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda, bukan di alamat rumah. Anda dapat menghubungi admin melalui WhatsApp untuk mengetahui lokasi titik jemput dan turun sesuai rute yang Anda pilih sebelum memesan.",
+          question: "Di mana titik jemput dan antar travel, dan apakah bisa sampai rumah?",
+answer: "Tidak. Penumpang dijemput dan diantar di titik yang ditentukan, bukan di alamat rumah. Malang: bundaran SMPN 5 dan Suhat. Batu: alun-alun Batu. Pandaan: area bypass atau perempatan Pandaan. Surabaya: barat area Pakuwon, tengah Tunjungan, timur Rungkut. Juanda: Bandara Juanda. Titik pastinya dikonfirmasi admin lewat WhatsApp sesuai rute yang Anda pilih.",
      },
      {
           question: "Berapa tarif travel per kursi?",
-          answer: "Tarif dihitung per kursi dan berbeda untuk tiap rute. Lihat tarif resmi di halaman masing-masing rute pada daftar di atas, atau tanyakan langsung ke admin via WhatsApp."
+         answer: "Tarif dihitung per kursi dan berbeda untuk tiap rute, sudah termasuk tol dan parkir. Lihat tarif tiap rute pada daftar di atas, atau tanyakan langsung ke admin via WhatsApp."
      },
      {
           question: "Berapa batas maksimal barang bawaan penumpang?",
@@ -31,8 +30,16 @@ const faqs = [
      },
      {
           question: "Apakah armada travel berhenti untuk istirahat atau makan?",
-          answer: "Tentu. Untuk kenyamanan penumpang, driver kami akan berhenti di rest area atau rumah makan yang sudah ditentukan (biasanya 1 kali pemberhentian) agar penumpang dapat ke toilet, beribadah, atau makan. Anda juga bisa me-request berhenti sejenak untuk ke toilet jika keadaan mendesak."
-     }
+          answer: "Tentu. Untuk kenyamanan penumpang, driver kami akan berhenti di rest area atau rumah makan yang sudah ditentukan agar penumpang dapat ke toilet, beribadah, atau makan. Jumlah dan lokasi pemberhentian menyesuaikan kondisi perjalanan. Anda juga bisa me-request berhenti sejenak untuk ke toilet jika keadaan mendesak."
+     },
+     {
+          question: "Rute travel apa saja yang tersedia?",
+          answer: "Travel melayani rute antara Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda. Daftar lengkap rute, jadwal, dan tarifnya ada di bagian atas halaman ini. Kalau rute yang Anda cari belum terdaftar, tanyakan ketersediaannya ke admin lewat WhatsApp."
+     },
+     {
+          question: "Bagaimana cara memesan travel?",
+          answer: "Pilih rute dan jam keberangkatan pada daftar rute, lalu tekan tombol Pesan untuk menghubungi admin lewat WhatsApp. Admin akan mengonfirmasi ketersediaan kursi dan titik jemput sebelum perjalanan dipastikan."
+     },
 ];
 
 const faqJsonLd = {
@@ -71,7 +78,7 @@ export default function FaqTravel({ whatsapp }: { whatsapp?: string }) {
                               Pusat Bantuan
                          </span>
                          <h2 className="font-display text-headline-lg font-extrabold tracking-tight text-on-surface">
-                              Pertanyaan Seputar Travel Malang
+                              Pertanyaan Seputar Travel Kami
                          </h2>
                          <p className="mx-auto max-w-2xl font-body-md text-body-sm text-on-surface-variant leading-relaxed md:text-body-md">
                               Temukan jawaban untuk pertanyaan yang paling sering diajukan oleh calon penumpang sebelum melakukan pemesanan tiket.

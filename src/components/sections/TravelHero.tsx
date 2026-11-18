@@ -15,18 +15,18 @@ export default function TravelHero({
   whatsapp,
   pairs = [],
   lowestFare,
-  badge = "LAYANAN TRAVEL REGULER TERBAIK",
+  badge = "TRAVEL ANTAR KOTA JADWAL TETAP",
 }: TravelHeroProps) {
   const content = heroContent;
 
   const stats = [
     {
-      value: "5 Titik",
+      value: "5 Titik Layanan",
       label: "Malang, Batu, Surabaya, Pandaan, Juanda",
     },
     {
-      value: "Titik Jemput",
-      label: "Naik dan turun di lokasi yang telah ditentukan",
+      value: "Titik Jemput & Antar",
+      label: "Naik dan turun di titik yang ditentukan di tiap kota",
     },
     lowestFare
       ? {
@@ -55,11 +55,11 @@ export default function TravelHero({
 
           {/* Title */}
           <h1 className="w-full font-display text-display font-extrabold tracking-tight text-on-surface">
-            Travel Malang{" "}
+            {content.titleStart}{" "}
             <span className="text-primary-container">
-              Murah per Kursi
-            </span>{" "}
-            Berangkat dari Titik Jemput
+              {content.titleHighlight}
+            </span>
+            {content.titleEnd && <> {content.titleEnd}</>}
           </h1>
 
           {/* Deskripsi */}

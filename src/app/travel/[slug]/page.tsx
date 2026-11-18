@@ -14,7 +14,7 @@ import {
      RefreshCcw,
      Luggage,
      UserCheck,
-     Headset
+     Headset,
 } from "lucide-react";
 import { getRoutes, getRouteBySlug } from "@/lib/wordpress/routes";
 import { decodeHtml } from "@/utils/decode-html";
@@ -26,6 +26,7 @@ import { getSiteConfig } from "@/lib/wordpress/config";
 import { buildWhatsAppUrl } from "@/utils/whatsapp";
 import { formatPhoneDisplay } from "@/utils/format-phone";
 import { siteConfig } from "@/config/site";
+import { WpApiError } from "@/lib/wordpress/client";
 
 type PageProps = {
      params: Promise<{ slug: string }>;
@@ -52,9 +53,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           const tarifMeta = formatPrice(route.acf?.tarif);
 
           const parts = [
-               `Travel per kursi rute ${name}, door to door.`,
+               `Travel ${name}: jemput dan antar di titik yang ditentukan.`,
                tarifMeta ? `Tarif ${tarifMeta} per kursi, sudah termasuk tol dan parkir.` : "",
-               "Cek jadwal, pesan via WA.",
+               "Pesan via WhatsApp.",
           ].filter(Boolean);
 
           const titleName = from && to ? `${from} ${to}` : name;
@@ -74,8 +75,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
                     description,
                     images: [
                          {
-                              url: "/images/interior-armada.webp",
-                              alt: "Interior armada Raincarnation yang bersih dan nyaman",
+                              url: "/images/og-travel.jpg",
+                              width: 1200,
+                              height: 670,
+                              alt: "Van travel Raincarnation di jalan dengan latar pegunungan",
                          },
                     ],
                },
@@ -92,23 +95,19 @@ export default async function RoutePage({ params }: PageProps) {
      try {
           route = await getRouteBySlug(slug);
      } catch (error) {
+          if (error instanceof WpApiError && error.status === 404) {
+               notFound();
+          }
           console.error("getRouteBySlug gagal untuk slug:", slug, error);
-          notFound();
+          throw error;
      }
 
      const from = capitalizeFirst(route.acf?.kota_asal ?? "");
      const to = capitalizeFirst(route.acf?.kota_tujuan ?? "");
 
-     // Menggabungkan kata "Travel" dan rute secara utuh dalam satu baris whitespace-nowrap
-     const titleDisplay = from && to ? (
-          <span className="whitespace-nowrap inline-flex items-center gap-2 md:gap-3">
-               Travel {from} <span className="text-primary font-normal">→</span> {to}
-          </span>
-     ) : (
-          <span className="whitespace-nowrap">Travel {capitalizeFirst(decodeHtml(route.title))}</span>
-     );
-
-     const rawTitle = from && to ? `${from} → ${to}` : capitalizeFirst(decodeHtml(route.title));
+     // Menghilangkan tanda (-) pada judul
+     const rawTitle =
+          from && to ? `${from} ${to}` : capitalizeFirst(decodeHtml(route.title));
 
      const tarif = formatPrice(route.acf?.tarif);
      const tarifPp = formatPrice(route.acf?.tarif_pp);
@@ -130,8 +129,8 @@ export default async function RoutePage({ params }: PageProps) {
      let armadaNames: string[] = [];
      try {
           const armadaList = await getArmadaList();
-          armadaNames = matchArmada(route.acf?.armada ?? [], armadaList).map(
-               (item) => capitalizeFirst(decodeHtml(item.title)),
+          armadaNames = matchArmada(route.acf?.armada ?? [], armadaList).map((item) =>
+               capitalizeFirst(decodeHtml(item.title))
           );
      } catch (error) {
           console.error("getArmadaList gagal di halaman rute:", error);
@@ -143,39 +142,69 @@ export default async function RoutePage({ params }: PageProps) {
           const allRoutes = await getRoutes();
           const sameCity = (a?: string, b?: string) =>
                !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+          const isReverse = (item: (typeof allRoutes)[number]) =>
+               sameCity(item.acf?.kota_asal, route.acf?.kota_tujuan) &&
+               sameCity(item.acf?.kota_tujuan, route.acf?.kota_asal);
           relatedRoutes = allRoutes
                .filter(
                     (item) =>
                          item.slug !== slug &&
                          (sameCity(item.acf?.kota_asal, route.acf?.kota_asal) ||
-                              sameCity(item.acf?.kota_tujuan, route.acf?.kota_tujuan)),
+                              sameCity(item.acf?.kota_tujuan, route.acf?.kota_tujuan) ||
+                              isReverse(item))
                )
+               .sort((a, b) => Number(isReverse(b)) - Number(isReverse(a)))
                .slice(0, 4);
      } catch (error) {
           console.error("getRoutes gagal di halaman rute (rute terkait):", error);
      }
 
+     // Eyebrow badge untuk hero section
+     const heroBadge = jalur
+          ? `TRAVEL JEMPUT & ANTAR - VIA JALUR ${jalur.toUpperCase()}`
+          : label
+               ? `TRAVEL JEMPUT & ANTAR - ${label.toUpperCase()}`
+               : "TRAVEL ANTAR KOTA JEMPUT & ANTAR";
+
+     // 3 Stats Card dengan narasi global untuk semua rute
+     const routeStats = [
+          {
+               value: "Jemput & Antar",
+               label: "Naik dan turun di titik yang ditentukan",
+          },
+          {
+               value: "All-In Tarif",
+               label: "Per kursi, sudah termasuk tol dan parkir",
+          },
+          {
+               value: "Admin 24 Jam",
+               label: "Konfirmasi jadwal & titik jemput via WhatsApp",
+          },
+     ];
+
      // Structured Data utama menggunakan TransportationService selaras dengan halaman sewa mobil
      const travelServiceLd = {
           "@context": "https://schema.org",
-          "@type": "TransportationService",
+          "@type": "Service",
           name: `Travel ${rawTitle} - Raincarnation`,
           serviceType: "Travel per kursi",
-          description: `Layanan travel per kursi rute ${rawTitle}, door to door kecuali titik di Pandaan dan Juanda.`,
+          description: `Layanan travel per kursi rute ${rawTitle}. Penumpang dijemput dan diantar di titik yang ditentukan.`,
           url: `${siteConfig.url}/travel/${slug}`,
-          telephone: whatsapp ? `+${whatsapp}` : undefined,
-          address: {
-               "@type": "PostalAddress",
-               addressLocality: "Batu",
-               addressRegion: "Jawa Timur",
-               addressCountry: "ID",
-          },
-          areaServed: [from, to].filter(Boolean),
+          areaServed: [from, to]
+               .filter(Boolean)
+               .map((name) => ({ "@type": "Place", name })),
           provider: {
                "@type": "LocalBusiness",
                "@id": `${siteConfig.url}/#business`,
                name: siteConfig.name,
-               image: `${siteConfig.url}/images/interior-armada.webp`,
+               image: `${siteConfig.url}/images/og-travel.jpg`,
+               telephone: whatsapp ? `+${whatsapp}` : undefined,
+               address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Batu",
+                    addressRegion: "Jawa Timur",
+                    addressCountry: "ID",
+               },
           },
           ...(route.acf?.tarif && Number(route.acf.tarif) > 0
                ? {
@@ -218,54 +247,57 @@ export default async function RoutePage({ params }: PageProps) {
           <main className="w-full bg-[#F8F9FA] text-on-surface min-h-screen pb-space-2xl">
                <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(travelServiceLd).replace(/</g, "\\u003c") }}
+                    dangerouslySetInnerHTML={{
+                         __html: JSON.stringify(travelServiceLd).replace(/</g, "\\u003c"),
+                    }}
                />
                <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }}
+                    dangerouslySetInnerHTML={{
+                         __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c"),
+                    }}
                />
 
-               {/* === HEADER SECTION === */}
-               <section className="w-full bg-white border-b border-surface-container-high/40 pb-space-lg pt-space-lg">
-                    <div className="mx-auto max-w-7xl px-gutter">
+               {/* === HEADER / HERO SECTION (Selaras dengan TravelHero) === */}
+               <section className="relative w-full overflow-hidden border-b border-surface-container-high/30 bg-linear-to-b from-surface-container-high/50 via-surface to-surface pb-space-xl pt-space-md">
+                    <div className="mx-auto flex max-w-6xl flex-col items-center gap-space-lg px-gutter pt-space-md text-center">
+                         {/* Header Content (Eyebrow, Title & Description) */}
+                         <div className="flex w-full max-w-4xl flex-col items-center gap-space-md">
+                              {/* Eyebrow / Badge Pill */}
+                              <div className="mb-1 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 font-label-sm text-xs font-semibold uppercase tracking-wider text-primary sm:mb-2">
+                                   <span className="size-2 rounded-full bg-primary" />
+                                   <span>{heroBadge}</span>
+                              </div>
 
-                         {/* Breadcrumb - Disembunyikan di Mobile */}
-                         <nav aria-label="Breadcrumb" className="hidden lg:flex mb-4 flex-wrap items-center gap-2 text-sm text-on-surface-variant">
-                              <Link href="/" className="hover:text-primary transition-colors">Beranda</Link>
-                              <ChevronRight size={14} />
-                              <Link href="/travel" className="hover:text-primary transition-colors">Travel</Link>
-                              <ChevronRight size={14} />
-                              <span className="font-semibold text-on-surface">{rawTitle}</span>
-                         </nav>
+                              {/* Title tanpa arrow dan tanpa tanda (-) */}
+                              <h1 className="w-full font-display text-display font-extrabold tracking-tight text-on-surface">
+                                   Travel{" "}
+                                   <span className="">{rawTitle}</span>
+                              </h1>
 
-                         {/* Badges / Pills - Disembunyikan di Mobile */}
-                         <div className="hidden lg:flex mb-3 flex-wrap items-center gap-2">
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                                   <MapPin size={12} />
-                                   Door to Door
-                              </span>
-                              {jalur && (
-                                   <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-surface-container-high px-3 py-1 text-xs font-semibold text-on-surface-variant">
-                                        <RouteIcon size={12} />
-                                        Via Jalur {jalur}
-                                   </span>
-                              )}
-                              {label && (
-                                   <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-100 px-3 py-1 text-xs font-semibold text-blue-600">
-                                        {label}
-                                   </span>
-                              )}
+                              {/* Deskripsi */}
+                              <p className="max-w-3xl font-body-lg text-body-lg leading-relaxed text-on-surface-variant">
+                                   {deskripsiSingkat ||
+                                        `Travel per kursi rute ${rawTitle}. Penumpang dijemput dan diantar di titik yang ditentukan. Tarif sudah termasuk tol dan parkir.`}
+                              </p>
                          </div>
 
-                         {/* Title & Deskripsi */}
-                         <div className="max-w-4xl overflow-x-auto pb-2">
-                              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface leading-tight">
-                                   {titleDisplay}
-                              </h1>
-                              <p className="mt-4 text-base md:text-lg text-on-surface-variant max-w-3xl leading-relaxed">
-                                   {deskripsiSingkat ||
-                                        `Travel per kursi rute ${rawTitle} door to door, dengan jadwal keberangkatan tetap.`}
-                              </p>
+                         {/* 3 Stats Card Global */}
+                         <div className="grid w-full grid-cols-2 gap-space-sm sm:grid-cols-3">
+                              {routeStats.map((stat, index) => (
+                                   <div
+                                        key={stat.label}
+                                        className={`flex flex-col items-center justify-center rounded-2xl border border-surface-container-high/60 bg-surface-container-lowest p-space-md shadow-[0_4px_16px_rgba(18,28,44,0.04)] ${index === 2 ? "col-span-2 sm:col-span-1" : ""
+                                             }`}
+                                   >
+                                        <span className="font-headline-md text-headline-md font-extrabold tracking-tight text-primary">
+                                             {stat.value}
+                                        </span>
+                                        <span className="mt-0.5 font-label-sm text-label-sm font-medium text-on-surface-variant text-center">
+                                             {stat.label}
+                                        </span>
+                                   </div>
+                              ))}
                          </div>
                     </div>
                </section>
@@ -273,10 +305,8 @@ export default async function RoutePage({ params }: PageProps) {
                {/* === KONTEN UTAMA & SIDEBAR === */}
                <section className="mx-auto max-w-7xl px-gutter pt-space-xl">
                     <div className="grid grid-cols-1 gap-space-lg lg:grid-cols-12 lg:items-start">
-
                          {/* --- KOLOM KIRI (Konten Detail) --- */}
                          <div className="flex flex-col gap-space-md lg:col-span-8">
-
                               {/* 1. Card Jadwal */}
                               {times.length > 0 && (
                                    <div className="rounded-2xl border border-surface-container-high/60 bg-white p-6 md:p-8 shadow-sm">
@@ -286,8 +316,12 @@ export default async function RoutePage({ params }: PageProps) {
                                                        <Clock size={20} />
                                                   </div>
                                                   <div>
-                                                       <h2 className="text-xl font-bold text-on-surface">Jadwal Keberangkatan</h2>
-                                                       <p className="text-sm text-on-surface-variant mt-0.5">Pilih jam keberangkatan harian yang sesuai agenda Anda</p>
+                                                       <h2 className="text-xl font-bold text-on-surface">
+                                                            Jadwal Keberangkatan
+                                                       </h2>
+                                                       <p className="text-sm text-on-surface-variant mt-0.5">
+                                                            Pilih jam keberangkatan harian yang sesuai agenda Anda
+                                                       </p>
                                                   </div>
                                              </div>
                                              <span className="shrink-0 inline-block rounded-md bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
@@ -297,19 +331,31 @@ export default async function RoutePage({ params }: PageProps) {
 
                                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
                                              {times.map((time, idx) => (
-                                                  <div key={time} className={`relative flex flex-col items-center justify-center rounded-xl border p-4 text-center transition-colors ${idx === 0 ? 'border-primary bg-primary/5' : 'border-surface-container-high hover:border-primary/50'}`}>
-                                                       {idx === 0 && (
-                                                            <span className="absolute -top-2.5 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Favorit</span>
-                                                       )}
-                                                       <span className="text-xl font-bold text-on-surface">{time}</span>
-                                                       <span className="text-xs text-on-surface-variant mt-1">WIB</span>
-                                                       <span className="text-[10px] font-bold text-primary mt-2">Tersedia</span>
+                                                  <div
+                                                       key={time}
+                                                       className={`relative flex flex-col items-center justify-center rounded-xl border p-4 text-center transition-colors ${idx === 0
+                                                            ? "border-primary bg-primary/5"
+                                                            : "border-surface-container-high hover:border-primary/50"
+                                                            }`}
+                                                  >
+                                                       <span className="text-xl font-bold text-on-surface">
+                                                            {time}
+                                                       </span>
+                                                       <span className="text-xs text-on-surface-variant mt-1">
+                                                            WIB
+                                                       </span>
+                                                       <span className="text-[10px] font-bold text-primary mt-2">
+                                                            Tersedia
+                                                       </span>
                                                   </div>
                                              ))}
                                         </div>
                                         <div className="mt-5 flex items-center gap-2 text-xs text-on-surface-variant">
                                              <Info size={14} className="text-primary" />
-                                             <p>Penjemputan dimulai 30-60 menit sebelum jam keberangkatan sesuai urutan lokasi Anda.</p>
+                                             <p>
+                                                  Waktu penjemputan dikonfirmasi admin lewat WhatsApp sesuai
+                                                  jadwal yang Anda pilih.
+                                             </p>
                                         </div>
                                    </div>
                               )}
@@ -323,30 +369,48 @@ export default async function RoutePage({ params }: PageProps) {
                                                        <RefreshCcw size={20} />
                                                   </div>
                                                   <div>
-                                                       <h2 className="text-xl font-bold text-on-surface">Armada Tersedia</h2>
-                                                       <p className="text-sm text-on-surface-variant mt-0.5">Kenyamanan kendaraan eksekutif dengan standar kebersihan tinggi</p>
+                                                       <h2 className="text-xl font-bold text-on-surface">
+                                                            Armada Travel
+                                                       </h2>
+                                                       <p className="text-sm text-on-surface-variant mt-0.5">
+                                                            Unit yang bertugas menyesuaikan ketersediaan pada jadwal
+                                                            yang Anda pilih. Penumpang tidak memilih unit.
+                                                       </p>
                                                   </div>
                                              </div>
-                                             <span className="shrink-0 inline-block rounded-md bg-surface-container px-3 py-1 text-xs font-bold text-on-surface-variant">
-                                                  Kapasitas Nyaman
-                                             </span>
                                         </div>
 
                                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                                              {armadaNames.map((name, idx) => (
-                                                  <div key={name} className={`flex flex-col rounded-xl border p-5 ${idx === 0 ? 'border-primary/50 shadow-sm' : 'border-surface-container-high'}`}>
+                                                  <div
+                                                       key={name}
+                                                       className={`flex flex-col rounded-xl border p-5 ${idx === 0
+                                                            ? "border-primary/50 shadow-sm"
+                                                            : "border-surface-container-high"
+                                                            }`}
+                                                  >
                                                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                                             <Car size={24} />
                                                        </div>
                                                        <h3 className="font-bold text-on-surface">{name}</h3>
-                                                       <p className="text-xs text-on-surface-variant mt-1 mb-4">VIP & Comfortable Ride</p>
+                                                       <p className="text-xs text-on-surface-variant mt-1 mb-4">
+                                                            VIP & Comfortable Ride
+                                                       </p>
 
                                                        <ul className="space-y-2 mb-4 mt-auto">
                                                             <li className="flex items-start gap-2 text-xs text-on-surface">
-                                                                 <CheckCircle2 size={14} className="text-primary shrink-0 mt-0.5" /> Full AC & Audio
+                                                                 <CheckCircle2
+                                                                      size={14}
+                                                                      className="text-primary shrink-0 mt-0.5"
+                                                                 />{" "}
+                                                                 Full AC & Audio
                                                             </li>
                                                             <li className="flex items-start gap-2 text-xs text-on-surface">
-                                                                 <CheckCircle2 size={14} className="text-primary shrink-0 mt-0.5" /> Reclining Seat
+                                                                 <CheckCircle2
+                                                                      size={14}
+                                                                      className="text-primary shrink-0 mt-0.5"
+                                                                 />{" "}
+                                                                 Reclining Seat
                                                             </li>
                                                        </ul>
                                                   </div>
@@ -358,8 +422,12 @@ export default async function RoutePage({ params }: PageProps) {
                               {/* 3. Card Fasilitas Generic */}
                               <div className="rounded-2xl border border-surface-container-high/60 bg-white p-6 md:p-8 shadow-sm">
                                    <div className="mb-6">
-                                        <h2 className="text-xl font-bold text-on-surface">Fasilitas Termasuk dalam Tiket</h2>
-                                        <p className="text-sm text-on-surface-variant mt-1">Nikmati kenyamanan berstandar tinggi tanpa tambahan biaya tersembunyi</p>
+                                        <h2 className="text-xl font-bold text-on-surface">
+                                             Fasilitas Termasuk dalam Tiket
+                                        </h2>
+                                        <p className="text-sm text-on-surface-variant mt-1">
+                                             Yang Anda dapatkan dengan tiket travel per kursi
+                                        </p>
                                    </div>
                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="flex items-start gap-4 rounded-xl bg-[#F8F9FA] p-4 border border-surface-container-high/30">
@@ -367,8 +435,13 @@ export default async function RoutePage({ params }: PageProps) {
                                                   <MapPin size={20} />
                                              </div>
                                              <div>
-                                                  <h3 className="font-bold text-sm text-on-surface">Door to Door</h3>
-                                                  <p className="text-xs text-on-surface-variant mt-1">Dijemput dan diantar sampai alamat, kecuali titik di Pandaan dan Juanda.</p>
+                                                  <h3 className="font-bold text-sm text-on-surface">
+                                                       Jemput & Antar
+                                                  </h3>
+                                                  <p className="text-xs text-on-surface-variant mt-1">
+                                                       Dijemput dan diantar di titik yang ditentukan. Titik
+                                                       pastinya dikonfirmasi admin lewat WhatsApp.
+                                                  </p>
                                              </div>
                                         </div>
                                         {jalur && (
@@ -377,8 +450,13 @@ export default async function RoutePage({ params }: PageProps) {
                                                        <RouteIcon size={20} />
                                                   </div>
                                                   <div>
-                                                       <h3 className="font-bold text-sm text-on-surface">Lewat Jalur Cepat</h3>
-                                                       <p className="text-xs text-on-surface-variant mt-1">Menggunakan jalur {jalur} agar waktu tempuh lebih singkat.</p>
+                                                       <h3 className="font-bold text-sm text-on-surface">
+                                                            Lewat Jalur Cepat
+                                                       </h3>
+                                                       <p className="text-xs text-on-surface-variant mt-1">
+                                                            Menggunakan jalur {jalur} agar waktu tempuh lebih
+                                                            singkat.
+                                                       </p>
                                                   </div>
                                              </div>
                                         )}
@@ -387,8 +465,12 @@ export default async function RoutePage({ params }: PageProps) {
                                                   <UserCheck size={20} />
                                              </div>
                                              <div>
-                                                  <h3 className="font-bold text-sm text-on-surface">Driver Ramah & Berpengalaman</h3>
-                                                  <p className="text-xs text-on-surface-variant mt-1">Driver profesional, berseragam, dan hapal rute perjalanan.</p>
+                                                  <h3 className="font-bold text-sm text-on-surface">
+                                                       Driver Berlisensi
+                                                  </h3>
+                                                  <p className="text-xs text-on-surface-variant mt-1">
+                                                       Driver berlisensi dengan pengalaman lebih dari 5 tahun.
+                                                  </p>
                                              </div>
                                         </div>
                                         <div className="flex items-start gap-4 rounded-xl bg-[#F8F9FA] p-4 border border-surface-container-high/30">
@@ -396,8 +478,13 @@ export default async function RoutePage({ params }: PageProps) {
                                                   <Luggage size={20} />
                                              </div>
                                              <div>
-                                                  <h3 className="font-bold text-sm text-on-surface">Bagasi Gratis</h3>
-                                                  <p className="text-xs text-on-surface-variant mt-1">Gratis membawa 1 koper standar + 1 tas jinjing/ransel.</p>
+                                                  <h3 className="font-bold text-sm text-on-surface">
+                                                       Bagasi Gratis
+                                                  </h3>
+                                                  <p className="text-xs text-on-surface-variant mt-1">
+                                                       Gratis membawa 1 koper atau tas ukuran sedang + 1 tas
+                                                       kabin per penumpang.
+                                                  </p>
                                              </div>
                                         </div>
                                    </div>
@@ -412,9 +499,12 @@ export default async function RoutePage({ params }: PageProps) {
                                              </div>
                                              <div>
                                                   <h2 className="text-xl font-bold text-on-surface">
-                                                       Tentang Rute Travel {from && to ? `${from} ${to}` : rawTitle}
+                                                       Tentang Rute Travel{" "}
+                                                       {from && to ? `${from} ${to}` : rawTitle}
                                                   </h2>
-                                                  <p className="text-sm text-on-surface-variant mt-0.5">Cakupan area penjemputan dan pengantaran</p>
+                                                  <p className="text-sm text-on-surface-variant mt-0.5">
+                                                       Titik jemput, titik antar, dan informasi rute
+                                                  </p>
                                              </div>
                                         </div>
 
@@ -425,12 +515,25 @@ export default async function RoutePage({ params }: PageProps) {
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-surface-container-high/40">
                                              <div className="rounded-xl border border-surface-container-high/50 p-4 bg-surface-container-lowest/50">
-                                                  <h3 className="font-bold text-xs text-primary uppercase tracking-wider mb-2">Ketentuan Bagasi</h3>
-                                                  <p className="text-xs text-on-surface-variant leading-relaxed">Setiap penumpang diperkenankan membawa 1 koper ukuran sedang dan 1 tas jinjing. Harap infokan admin jika membawa bagasi berlebih.</p>
+                                                  <h3 className="font-bold text-xs text-primary uppercase tracking-wider mb-2">
+                                                       Ketentuan Bagasi
+                                                  </h3>
+                                                  <p className="text-xs text-on-surface-variant leading-relaxed">
+                                                       Setiap penumpang boleh membawa 1 koper atau tas ukuran
+                                                       sedang dan 1 tas kabin. Infokan admin jika membawa bagasi
+                                                       lebih.
+                                                  </p>
                                              </div>
                                              <div className="rounded-xl border border-surface-container-high/50 p-4 bg-surface-container-lowest/50">
-                                                  <h3 className="font-bold text-xs text-primary uppercase tracking-wider mb-2">Kebijakan Pembatalan</h3>
-                                                  <p className="text-xs text-on-surface-variant leading-relaxed">Perubahan jadwal atau pembatalan dapat dilakukan tanpa biaya maksimal 12 jam sebelum waktu penjemputan melalui customer support.</p>
+                                                  <h3 className="font-bold text-xs text-primary uppercase tracking-wider mb-2">
+                                                       Kebijakan Pembatalan
+                                                  </h3>
+                                                  <p className="text-xs text-on-surface-variant leading-relaxed">
+                                                       Perubahan jadwal (reschedule) dapat diajukan maksimal 12
+                                                       jam sebelum waktu penjemputan. Pembatalan kurang dari 6
+                                                       jam sebelum penjemputan dinyatakan hangus. Ajukan lewat
+                                                       admin WhatsApp.
+                                                  </p>
                                              </div>
                                         </div>
                                    </div>
@@ -439,8 +542,12 @@ export default async function RoutePage({ params }: PageProps) {
                               {/* 5. Rute Terkait + tautan ke Sewa Mobil */}
                               {relatedRoutes.length > 0 && (
                                    <div className="rounded-2xl border border-surface-container-high/60 bg-white p-6 md:p-8 shadow-sm">
-                                        <h2 className="text-xl font-bold text-on-surface">Rute Travel Lainnya</h2>
-                                        <p className="text-sm text-on-surface-variant mt-1">Rute lain dengan kota asal atau tujuan yang sama</p>
+                                        <h2 className="text-xl font-bold text-on-surface">
+                                             Rute Travel Lainnya
+                                        </h2>
+                                        <p className="text-sm text-on-surface-variant mt-1">
+                                             Rute lain dengan kota asal atau tujuan yang sama
+                                        </p>
                                         <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                              {relatedRoutes.map((item) => {
                                                   const itemFrom = capitalizeFirst(item.acf?.kota_asal ?? "");
@@ -457,7 +564,11 @@ export default async function RoutePage({ params }: PageProps) {
                                                                  className="flex items-center justify-between gap-3 rounded-xl border border-surface-container-high/50 bg-[#F8F9FA] p-4 text-sm font-semibold text-on-surface transition-colors hover:border-primary/50 hover:text-primary"
                                                             >
                                                                  <span>Travel {itemName}</span>
-                                                                 {itemTarif && <span className="shrink-0 text-xs font-bold text-primary">{itemTarif}</span>}
+                                                                 {itemTarif && (
+                                                                      <span className="shrink-0 text-xs font-bold text-primary">
+                                                                           {itemTarif}
+                                                                      </span>
+                                                                 )}
                                                             </Link>
                                                        </li>
                                                   );
@@ -465,7 +576,10 @@ export default async function RoutePage({ params }: PageProps) {
                                         </ul>
                                         <p className="mt-6 border-t border-surface-container-high/40 pt-5 text-sm text-on-surface-variant">
                                              Butuh satu mobil penuh untuk rombongan?{" "}
-                                             <Link href="/sewa-mobil" className="font-bold text-primary hover:underline">
+                                             <Link
+                                                  href="/sewa-mobil"
+                                                  className="font-bold text-primary hover:underline"
+                                             >
                                                   Lihat layanan Sewa Mobil
                                              </Link>
                                         </p>
@@ -474,7 +588,10 @@ export default async function RoutePage({ params }: PageProps) {
 
                               {/* Back Link */}
                               <div className="pt-2 pb-6">
-                                   <Link href="/travel" className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+                                   <Link
+                                        href="/travel"
+                                        className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
+                                   >
                                         <ChevronRight className="h-4 w-4 rotate-180" />
                                         Kembali ke Semua Rute Travel
                                    </Link>
@@ -484,7 +601,6 @@ export default async function RoutePage({ params }: PageProps) {
                          {/* --- KOLOM KANAN (Sidebar) --- */}
                          {(tarif || whatsappUrl) && (
                               <aside className="order-first lg:order-last lg:col-span-4 space-y-6">
-
                                    {/* Kartu Tarif Utama */}
                                    <div className="rounded-2xl border border-surface-container-high/60 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
                                         {/* Garis Hijau Atas */}
@@ -492,29 +608,48 @@ export default async function RoutePage({ params }: PageProps) {
 
                                         <div className="p-6 md:p-7">
                                              <div className="flex items-center justify-between mb-2">
-                                                  <span className="text-xs font-bold tracking-wider text-on-surface-variant uppercase">Tarif Resmi</span>
-                                                  <span className="rounded bg-[#F0FDF4] px-2 py-1 text-[10px] font-bold text-primary border border-primary/20">Termasuk Tol & Parkir</span>
+                                                  <span className="text-xs font-bold tracking-wider text-on-surface-variant uppercase">
+                                                       Tarif Resmi
+                                                  </span>
+                                                  <span className="rounded bg-[#F0FDF4] px-2 py-1 text-[10px] font-bold text-primary border border-primary/20">
+                                                       Termasuk Tol & Parkir
+                                                  </span>
                                              </div>
 
                                              <div className="mb-6 flex items-baseline gap-1">
-                                                  <span className="text-4xl font-extrabold tracking-tight text-on-surface">{tarif}</span>
-                                                  <span className="text-sm font-medium text-on-surface-variant">/ kursi</span>
+                                                  <span className="text-4xl font-extrabold tracking-tight text-on-surface">
+                                                       {tarif}
+                                                  </span>
+                                                  <span className="text-sm font-medium text-on-surface-variant">
+                                                       / kursi
+                                                  </span>
                                              </div>
 
                                              {/* Mini Table Info */}
                                              <div className="space-y-3 mb-8 rounded-xl bg-[#F8F9FA] p-4 text-sm border border-surface-container-high/30">
                                                   <div className="flex justify-between">
                                                        <span className="text-on-surface-variant">Rute:</span>
-                                                       <span className="font-semibold text-on-surface text-right max-w-[60%]" suppressHydrationWarning>{rawTitle}</span>
+                                                       <span
+                                                            className="font-semibold text-on-surface text-right max-w-[60%]"
+                                                            suppressHydrationWarning
+                                                       >
+                                                            {rawTitle}
+                                                       </span>
                                                   </div>
                                                   <div className="flex justify-between">
                                                        <span className="text-on-surface-variant">Layanan:</span>
-                                                       <span className="font-semibold text-on-surface">Door to Door</span>
+                                                       <span className="font-semibold text-on-surface">
+                                                            Jemput & Antar
+                                                       </span>
                                                   </div>
                                                   {tarifPp && (
                                                        <div className="flex justify-between border-t border-surface-container-high/40 pt-2 mt-2">
-                                                            <span className="text-primary font-semibold">Tarif PP:</span>
-                                                            <span className="font-bold text-primary">{tarifPp}</span>
+                                                            <span className="text-primary font-semibold">
+                                                                 Tarif PP:
+                                                            </span>
+                                                            <span className="font-bold text-primary">
+                                                                 {tarifPp}
+                                                            </span>
                                                        </div>
                                                   )}
                                              </div>
@@ -533,7 +668,7 @@ export default async function RoutePage({ params }: PageProps) {
                                                        </a>
                                                        <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-on-surface-variant">
                                                             <ShieldCheck size={14} className="text-primary" />
-                                                            Pesanan instan, aman, tanpa biaya tambahan
+                                                            Kursi dan titik jemput dikonfirmasi admin lewat WhatsApp
                                                        </p>
                                                   </div>
                                              )}
@@ -544,19 +679,19 @@ export default async function RoutePage({ params }: PageProps) {
                                                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
                                                             <CheckCircle2 size={12} className="text-primary" />
                                                        </div>
-                                                       Garansi Tepat Waktu & Pasti Berangkat
+                                                       Jemput dan antar di titik yang ditentukan
                                                   </li>
                                                   <li className="flex items-center gap-2.5 text-xs text-on-surface">
                                                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
                                                             <CheckCircle2 size={12} className="text-primary" />
                                                        </div>
-                                                       Pembayaran Fleksibel (Transfer / Tunai)
+                                                       Balita di bawah 3 tahun dipangku gratis
                                                   </li>
                                                   <li className="flex items-center gap-2.5 text-xs text-on-surface">
                                                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
                                                             <CheckCircle2 size={12} className="text-primary" />
                                                        </div>
-                                                       Konfirmasi Cepat Kurang dari 5 Menit
+                                                       Chat admin WhatsApp 24 jam
                                                   </li>
                                              </ul>
                                         </div>
@@ -570,15 +705,20 @@ export default async function RoutePage({ params }: PageProps) {
                                              </div>
                                              <div>
                                                   <h3 className="font-bold text-sm">Butuh Bantuan Cepat?</h3>
-                                                  <p className="text-xs text-emerald-100 mt-1">Tim kami online 24 jam non-stop.</p>
+                                                  <p className="text-xs text-emerald-100 mt-1">
+                                                       Chat admin lewat WhatsApp bisa dilakukan 24 jam.
+                                                  </p>
                                              </div>
                                         </div>
                                         <div className="flex items-center justify-between border-t border-white/15 pt-4 mt-2">
-                                             <span className="text-xs text-emerald-200">Hotline Pemesanan:</span>
-                                             <span className="text-sm font-bold text-[#34D399]">{whatsapp ? formatPhoneDisplay(whatsapp) : "Hubungi Admin"}</span>
+                                             <span className="text-xs text-emerald-200">
+                                                  Hotline Pemesanan:
+                                             </span>
+                                             <span className="text-sm font-bold text-[#34D399]">
+                                                  {whatsapp ? formatPhoneDisplay(whatsapp) : "Hubungi Admin"}
+                                             </span>
                                         </div>
                                    </div>
-
                               </aside>
                          )}
                     </div>

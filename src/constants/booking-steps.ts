@@ -11,7 +11,7 @@ export const bookingStepsContent = {
      eyebrow: "Mudah & Tanpa Aplikasi Tambahan",
      title: "4 Langkah Praktis Pemesanan via WhatsApp",
      description:
-          "Tidak perlu install aplikasi baru atau registrasi akun yang rumit. Cukup kirim pesan singkat, tiket dan driver Anda langsung terkonfirmasi.",
+          "Tidak perlu install aplikasi baru atau registrasi akun yang rumit. Cukup kirim pesan singkat, lalu admin mengonfirmasi kursi dan titik jemput Anda.",
      steps: [
           {
                icon: "route",
@@ -31,15 +31,15 @@ export const bookingStepsContent = {
                icon: "chat",
                title: "Konfirmasi CS WhatsApp",
                description:
-                    "Admin resmi kami akan menerbitkan format e-tiket, rincian biaya all-in, nomor kursi, dan data kontak driver yang bertugas.",
-               highlight: "E-tiket diterbitkan resmi",
+                    "Admin resmi kami akan mengonfirmasi rincian biaya, nomor kursi, dan data kontak driver yang bertugas.",
+               highlight: "Pemesanan dikonfirmasi admin",
           },
           {
                icon: "pickup",
-               title: "Driver Menjemput Anda",
+               title: "Dijemput dan Diantar",
                description:
-                    "Driver menghubungi Anda sebelum jadwal penjemputan, lalu menjemput Anda di titik yang sudah disepakati.",
-               highlight: "Tepat Waktu & Nyaman",
+                    "Driver menghubungi Anda sebelum jadwal penjemputan, lalu menjemput dan mengantar Anda di titik yang sudah disepakati.",
+               highlight: "Dijemput di titik yang disepakati",
           },
      ] satisfies BookingStep[],
 };

@@ -1,9 +1,9 @@
 export const heroContent = {
-     titleStart: "Travel Malang Murah",
-     titleHighlight: "per Kursi",
-     titleEnd: "Berangkat dari Titik Jemput",
+     titleStart: "Travel Malang, Batu, Surabaya & Juanda",
+     titleHighlight: "Murah per Kursi",
+     titleEnd: "",
      description:
-          "Travel reguler dengan jadwal tetap untuk perjalanan antara Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda. Tarif sudah termasuk tol dan parkir.",
+          "Travel per kursi (biasa disebut travel reguler) dengan jadwal tetap antara Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda. Tarif sudah termasuk tol dan parkir.",
      charterLink: {
           text: "Butuh satu mobil khusus rombongan?",
           label: "Lihat Layanan Sewa Mobil Kami",
@@ -32,14 +32,14 @@ export const searchFormContent = {
 };
 
 export const featuredRoutesContent = {
-     eyebrow: "JADWAL DAN TARIF TERBUKA",
-     homeEyebrow: "TRAVEL ANTAR KOTA",
-     homeTitle: "Jadwal & Rute Travel Raincarnation",
+     eyebrow: "SEMUA RUTE TRAVEL",
+     homeEyebrow: "SEMUA RUTE TRAVEL",
+     homeTitle: "Daftar Rute, Jadwal, dan Tarif Travel per Kursi",
      homeDescription:
-          "Beberapa contoh rute travel per kursi (biasa disebut travel reguler) antara Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda. Rute lainnya ada di halaman Travel.",
-     title: "Rute Travel dan Jadwal Keberangkatan",
+          "Pilih rute, cek jam keberangkatan dan tarif per kursi. Rute lainnya ada di halaman Travel.",
+     title: "Daftar Rute, Jadwal, dan Tarif Travel per Kursi",
      description:
-          "Travel per kursi (biasa disebut travel reguler) antara Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda. Lihat jadwal dan tarif setiap rute sebelum memesan.",
+          "Pilih rute, cek jam keberangkatan dan tarif per kursi.",
      fareLabel: "Tarif / Kursi",
      roundTripLabel: "Tarif Pulang-Pergi",
      scheduleLabel: "Jadwal:",

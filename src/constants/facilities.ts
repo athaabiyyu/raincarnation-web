@@ -9,9 +9,9 @@ export type FacilityItem = {
 
 export const facilitiesContent = {
      eyebrow: "Kenyamanan Perjalanan",
-     title: "Fasilitas Standar Layanan Travel Per Kursi",
+     title: "Fasilitas Armada Travel per Kursi",
      description:
-          "Walau berstatus travel per kursi, standar kenyamanan tetap kami utamakan layaknya mobil pribadi berfasilitas eksekutif.",
+          "Fasilitas yang tersedia di armada travel per kursi Raincarnation untuk perjalanan antar kota.",
      items: [
           {
                icon: "seat",

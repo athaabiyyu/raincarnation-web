@@ -46,10 +46,10 @@ export const berandaServices = {
                description:
                     "Dengan sopir atau lepas kunci sesuai kebutuhan Anda.",
                points: [
-                    "All In (BBM, driver, tol, parkir) atau Non All In",
-                    "Lepas Kunci 12 jam, bulanan, atau tahunan (Malang dan Batu)",
+                    "Dengan Driver : Paket All In (BBM, tol, parkir) atau Non All In",
+                    "Lepas Kunci : 12 jam, bulanan, atau tahunan (Malang dan Batu)",
                     {
-                         text: "Syarat Lepas Kunci: KTP, SIM A, syarat tambahan, dan deposit",
+                         text: "Syarat Lepas Kunci : KTP, SIM A, syarat tambahan, dan deposit",
                          href: "/syarat-sewa-mobil-lepas-kunci",
                     },
                ],
