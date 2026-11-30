@@ -182,7 +182,6 @@ export default async function RoutePage({ params }: PageProps) {
           },
      ];
 
-     // Structured Data utama menggunakan TransportationService selaras dengan halaman sewa mobil
      const travelServiceLd = {
           "@context": "https://schema.org",
           "@type": "Service",
@@ -259,7 +258,35 @@ export default async function RoutePage({ params }: PageProps) {
                />
 
                {/* === HEADER / HERO SECTION (Selaras dengan TravelHero) === */}
-               <section className="relative w-full overflow-hidden border-b border-surface-container-high/30 bg-linear-to-b from-surface-container-high/50 via-surface to-surface pb-space-xl pt-space-md">
+                              <section className="relative w-full overflow-hidden border-b border-surface-container-high/30 bg-linear-to-b from-surface-container-high/50 via-surface to-surface pb-space-xl pt-space-md">
+                    {/* Breadcrumb visual (selaras dengan BreadcrumbList JSON-LD) */}
+                    <nav aria-label="Breadcrumb" className="mx-auto max-w-6xl px-gutter">
+                         <ol className="flex items-center gap-1.5 text-xs text-on-surface-variant sm:text-sm">
+                              <li className="shrink-0">
+                                   <Link href="/" className="hover:text-primary hover:underline">
+                                        Beranda
+                                   </Link>
+                              </li>
+                              <li aria-hidden="true" className="shrink-0">
+                                   <ChevronRight className="h-3.5 w-3.5" />
+                              </li>
+                              <li className="shrink-0">
+                                   <Link href="/travel" className="hover:text-primary hover:underline">
+                                        Travel
+                                   </Link>
+                              </li>
+                              <li aria-hidden="true" className="shrink-0">
+                                   <ChevronRight className="h-3.5 w-3.5" />
+                              </li>
+                              <li
+                                   aria-current="page"
+                                   className="min-w-0 truncate font-semibold text-on-surface"
+                              >
+                                   {rawTitle}
+                              </li>
+                         </ol>
+                    </nav>
+
                     <div className="mx-auto flex max-w-6xl flex-col items-center gap-space-lg px-gutter pt-space-md text-center">
                          {/* Header Content (Eyebrow, Title & Description) */}
                          <div className="flex w-full max-w-4xl flex-col items-center gap-space-md">

@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { berandaFaq } from "@/constants/beranda";
+import FaqContactBox from "@/components/ui/FaqContactBox";
 
-export default function BerandaFaq() {
+export default function BerandaFaq({ whatsapp }: { whatsapp?: string }) {
      const [openIndex, setOpenIndex] = useState<number | null>(0);
 
      const toggleFaq = (index: number) => {
@@ -50,9 +51,8 @@ export default function BerandaFaq() {
                                                   </span>
                                              </div>
                                              <ChevronDown
-                                                  className={`h-4 w-4 shrink-0 text-on-surface-variant transition-transform duration-200 md:h-5 md:w-5 ${
-                                                       isOpen ? "rotate-180 text-primary" : ""
-                                                  }`}
+                                                  className={`h-4 w-4 shrink-0 text-on-surface-variant transition-transform duration-200 md:h-5 md:w-5 ${isOpen ? "rotate-180 text-primary" : ""
+                                                       }`}
                                              />
                                         </button>
                                         <div
@@ -61,14 +61,34 @@ export default function BerandaFaq() {
                                              hidden={!isOpen}
                                              className="border-t border-surface-container-high/40 px-4 pb-4 pt-3 md:px-space-md md:pb-space-md md:pt-space-xs"
                                         >
-                                             <p className="text-xs text-on-surface-variant leading-relaxed sm:pl-7 md:text-body-md">
-                                                  {item.answer}
-                                             </p>
+                                             <div className="space-y-2.5 text-xs text-on-surface-variant leading-relaxed sm:pl-7 md:text-body-md">
+                                                  <p>{item.answer}</p>
+
+                                                  {item.points && item.points.length > 0 && (
+                                                       <ul className="list-disc space-y-1.5 pl-5 marker:text-primary">
+                                                            {item.points.map((point, idx) => (
+                                                                 <li key={idx}>
+                                                                      {point.label && (
+                                                                           <strong className="font-semibold text-on-surface">
+                                                                                {point.label}:{" "}
+                                                                           </strong>
+                                                                      )}
+                                                                      {point.text}
+                                                                 </li>
+                                                            ))}
+                                                       </ul>
+                                                  )}
+
+                                                  {item.closing && <p>{item.closing}</p>}
+                                             </div>
                                         </div>
                                    </div>
                               );
                          })}
                     </div>
+
+                    {/* Kontak Admin */}
+                    <FaqContactBox whatsapp={whatsapp} className="mt-0" />
                </div>
           </section>
      );

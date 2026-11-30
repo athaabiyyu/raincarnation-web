@@ -32,8 +32,6 @@ export const metadata: Metadata = {
           description: blogMeta.description,
           images: [{ url: "/images/interior-armada.webp", alt: blogMeta.ogAlt }],
      },
-     // SEMENTARA: hapus baris robots ini saat artikel asli dari CMS sudah ada.
-     robots: { index: false, follow: true },
 };
 
 async function loadRoutes(): Promise<Route[]> {

@@ -26,6 +26,7 @@ import { capitalizeFirst } from "@/utils/capitalize-first";
 import { decodeHtml } from "@/utils/decode-html";
 import { getRoutePairs } from "@/utils/route-pairs";
 
+
 const title = "Raincarnation: Sewa Mobil & Travel Malang, Batu, Surabaya";
 const description =
      "Sewa mobil dengan sopir di Malang, Batu, dan Surabaya; lepas kunci di Malang dan Batu. Travel per kursi antar kota. Pesan lewat admin WhatsApp.";
@@ -166,14 +167,21 @@ const webSiteJsonLd = {
 const faqJsonLd = {
      "@context": "https://schema.org",
      "@type": "FAQPage",
-     mainEntity: berandaFaq.items.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-               "@type": "Answer",
-               text: item.answer,
-          },
-     })),
+     mainEntity: berandaFaq.items.map((item) => {
+          const pointsText = item.points?.length
+               ? " " + item.points.map((p) => `${p.label ? p.label + ": " : ""}${p.text}`).join(" ")
+               : "";
+          const closingText = item.closing ? ` ${item.closing}` : "";
+
+          return {
+               "@type": "Question",
+               name: item.question,
+               acceptedAnswer: {
+                    "@type": "Answer",
+                    text: `${item.answer}${pointsText}${closingText}`,
+               },
+          };
+     }),
 };
 
 async function loadRoutes(): Promise<Route[]> {
@@ -316,8 +324,8 @@ export default async function HomePage() {
                <BerandaSteps />
 
                <BerandaWhy whatsapp={whatsapp} />
-               <BerandaFaq />
-               {whatsapp && <CtaBanner whatsapp={whatsapp} />}
+               <BerandaFaq whatsapp={whatsapp} />
+               <CtaBanner whatsapp={whatsapp} />
           </main>
      );
 }

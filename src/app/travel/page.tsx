@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import BookingSteps from "@/components/sections/BookingSteps";
 import CtaBanner from "@/components/sections/CtaBanner";
 import Facilities from "@/components/sections/Facilities";
@@ -66,7 +68,7 @@ export default async function TravelRegulerPage() {
     lowestPrice(routes.map((route) => route.acf?.tarif)),
   );
 
-  // 1. Structured Data Utama (TransportationService / TravelAgency)
+  // 1. Structured Data Utama
   const travelServiceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -82,17 +84,7 @@ export default async function TravelRegulerPage() {
       { "@type": "Place", name: "Bandara Juanda, Sidoarjo" },
     ],
     provider: {
-      "@type": "LocalBusiness",
       "@id": `${siteConfig.url}/#business`,
-      name: siteConfig.name,
-      image: `${siteConfig.url}/images/og-travel.jpg`,
-      telephone: whatsapp ? `+${whatsapp}` : undefined,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Batu",
-        addressRegion: "Jawa Timur",
-        addressCountry: "ID",
-      },
     },
   };
 
@@ -119,12 +111,35 @@ export default async function TravelRegulerPage() {
   // 3. Structured Data ItemList untuk daftar rute
   const routeListItems = routes
     .filter((route) => route.slug)
-    .map((route, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: capitalizeFirst(decodeHtml(route.title)),
-      url: `${siteConfig.url}/travel/${route.slug}`,
-    }));
+    .map((route, index) => {
+      const routeName = capitalizeFirst(decodeHtml(route.title));
+      const routeUrl = `${siteConfig.url}/travel/${route.slug}`;
+      const rawPrice = Number(route.acf?.tarif);
+      const hasValidPrice = Number.isFinite(rawPrice) && rawPrice > 0;
+
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Service",
+          name: routeName,
+          url: routeUrl,
+          provider: {
+            "@id": `${siteConfig.url}/#business`,
+          },
+          ...(hasValidPrice
+            ? {
+              offers: {
+                "@type": "Offer",
+                price: rawPrice,
+                priceCurrency: "IDR",
+                availability: "https://schema.org/InStock",
+              },
+            }
+            : {}),
+        },
+      };
+    });
 
   const itemListLd = {
     "@context": "https://schema.org",
@@ -155,6 +170,27 @@ export default async function TravelRegulerPage() {
           }}
         />
       )}
+
+      {/* Breadcrumb visual (selaras dengan BreadcrumbList JSON-LD) */}
+      <nav
+        aria-label="Breadcrumb"
+        className="w-full px-gutter py-space-md"
+      >
+        <ol className="flex items-center gap-1.5 text-xs text-on-surface-variant sm:text-sm">
+          <li className="shrink-0">
+            <Link href="/" className="hover:text-primary hover:underline">
+              Beranda
+            </Link>
+          </li>
+          <li aria-hidden="true" className="shrink-0">
+            <ChevronRight className="h-3.5 w-3.5" />
+          </li>
+          <li aria-current="page" className="font-semibold text-on-surface">
+            Travel
+          </li>
+        </ol>
+      </nav>
+
 
       {/* Hero & Form Pencarian Menyatu */}
       <TravelHero

@@ -6,6 +6,18 @@ export type BerandaWhyIcon =
      | "shield-check"
      | "message-square-text";
 
+export type FaqPoint = {
+     label?: string;
+     text: string;
+};
+
+export type FaqItem = {
+     question: string;
+     answer: string;
+     points?: FaqPoint[];
+     closing?: string;
+};
+
 export const berandaHero = {
      titleStart: "Sewa Mobil",
      titleHighlight: "Malang, Batu & Surabaya",
@@ -46,7 +58,7 @@ export const berandaServices = {
                description:
                     "Dengan sopir atau lepas kunci sesuai kebutuhan Anda.",
                points: [
-                    "Dengan Driver : Paket All In (BBM, tol, parkir) atau Non All In",
+                    "Dengan Driver : Paket All In (Unit, BBM, Driver, Makan driver, Tol, Parkir) atau Non All In (Unit, BBM, Driver)",
                     "Lepas Kunci : 12 jam, bulanan, atau tahunan (Malang dan Batu)",
                     {
                          text: "Syarat Lepas Kunci : KTP, SIM A, syarat tambahan, dan deposit",
@@ -118,7 +130,7 @@ export const berandaSteps = {
 export const berandaWhy = {
      eyebrow: "Sewa Mobil & Travel yang Transparan",
      title: "Mengapa Memilih Raincarnation?",
-          description:
+     description:
           "Rincian layanan sewa mobil dan travel ditulis jelas sejak awal, jadi Anda tahu apa yang termasuk sebelum memesan.",
      button: "Hubungi Admin Reservasi",
      message: "Halo Admin Raincarnation, saya ingin tanya reservasi.",
@@ -168,43 +180,86 @@ export const berandaFaq = {
           {
                question: "Apakah tersedia sewa mobil lepas kunci (tanpa driver)?",
                answer:
-                    "Tersedia di Malang dan Batu, belum di Surabaya. Mobil dikemudikan sendiri, per 12 jam, bulanan, atau tahunan. Dokumen utama KTP dan SIM A, ada syarat tambahan dan deposit. Tanyakan ketersediaan unit ke admin lewat WhatsApp.",
+                    "Tersedia di Malang dan Batu, belum di Surabaya. Mobil dikemudikan sendiri dengan pilihan durasi per 12 jam, bulanan, atau tahunan. Dokumen utama berupa KTP dan SIM A yang masih berlaku, disertai syarat tambahan dan deposit. Tanyakan ketersediaan unit ke admin lewat WhatsApp.",
           },
           {
                question: "Apa bedanya sewa mobil All In, Non All In, Lepas Kunci, dan Carter Drop Off?",
                answer:
-                    "All In adalah sewa mobil dengan sopir, tarif per hari, sudah termasuk BBM, driver, makan driver, tol, dan parkir. Non All In juga dengan sopir dan tarif per hari, tetapi hanya termasuk BBM dan driver. Lepas Kunci adalah sewa mobil tanpa sopir, dan penyewa membawa KTP serta SIM A yang masih berlaku. Carter Drop Off 1 Arah adalah satu mobil untuk satu rute dari kota asal ke kota tujuan, tarif per rute. Tanyakan rincian lengkapnya ke admin lewat WhatsApp.",
+                    "Berikut perbedaan masing-masing paket layanan sewa mobil di Raincarnation:",
+               points: [
+                    {
+                         label: "All In",
+                         text: "Sewa mobil dengan sopir dengan tarif per hari yang sudah termasuk Unit, BBM, Driver, Makan driver, Tol, dan Parkir.",
+                    },
+                    {
+                         label: "Non All In",
+                         text: "Sewa mobil dengan sopir yang hanya mencakup Unit, BBM, dan Driver (belum termasuk tol, parkir, dan makan driver).",
+                    },
+                    {
+                         label: "Lepas Kunci",
+                         text: "Sewa mobil tanpa sopir (setir sendiri) dengan syarat wajib KTP serta SIM A yang masih berlaku.",
+                    },
+                    {
+                         label: "Carter Drop Off 1 Arah",
+                         text: "Satu mobil privat untuk satu rute perjalanan dari kota asal ke kota tujuan dengan sistem tarif per rute.",
+                    },
+               ],
+               closing:
+                    "Tanyakan rincian lengkapnya ke admin kami lewat WhatsApp sesuai rencana perjalanan Anda.",
           },
           {
                question: "Berapa lama durasi sewa mobil yang tersedia?",
                answer:
-                    "All In dan Non All In dihitung per hari. Lepas Kunci tersedia per 12 jam, bulanan, atau tahunan. Carter Drop Off dihitung per rute tanpa durasi. Butuh durasi lain? Tanyakan ke admin lewat WhatsApp.",
+                    "Paket All In dan Non All In dihitung per hari. Paket Lepas Kunci tersedia per 12 jam, bulanan, atau tahunan. Sementara Carter Drop Off dihitung per rute tanpa batas durasi harian. Butuh durasi khusus? Tanyakan langsung ke admin lewat WhatsApp.",
           },
           {
                question: "Berapa harga sewa mobil per hari?",
                answer:
-                    "Tarif bergantung pada jenis armada, durasi, dan paket yang dipilih. Gunakan form di bagian atas halaman ini atau tanyakan ke admin lewat WhatsApp.",
+                    "Tarif bergantung pada jenis armada, durasi, dan paket yang dipilih. Gunakan form simulasi di bagian atas halaman ini atau tanyakan langsung ke admin lewat WhatsApp.",
           },
           {
                question: "Apa saja jenis armada yang tersedia untuk disewa?",
                answer:
-                    "Pilihan armada kami tersedia di halaman Armada, lengkap dengan kapasitas penumpang dan koper. Hubungi admin lewat WhatsApp untuk menanyakan ketersediaan unit.",
+                    "Pilihan armada lengkap kami tersedia di halaman Armada, lengkap dengan informasi kapasitas penumpang dan koper. Hubungi admin lewat WhatsApp untuk mengecek ketersediaan unit di tanggal Anda.",
           },
           {
                question: "Apakah ada travel dari dan ke Bandara Juanda?",
                answer:
-                    "Ada. Rute travel dari dan ke Bandara Juanda tersedia untuk Malang, Batu, dan Pandaan. Titik jemput dikonfirmasi admin lewat WhatsApp.",
+                    "Ada. Rute travel antar-jemput dari dan ke Bandara Internasional Juanda tersedia untuk area Malang, Batu, dan Pandaan. Titik jemput akan dikonfirmasi admin lewat WhatsApp.",
           },
           {
                question: "Apakah travel bisa dijemput sampai rumah?",
                answer:
-     "Tidak. Travel dijemput di titik tertentu, bukan di alamat rumah. Malang: bundaran SMPN 5 dan Suhat. Batu: alun-alun Batu. Pandaan: area bypass atau perempatan Pandaan. Surabaya: barat area Pakuwon, tengah Tunjungan, timur Rungkut. Juanda: Bandara Juanda. Titik pastinya dikonfirmasi admin lewat WhatsApp.",
+                    "Tidak. Layanan travel kami menggunakan sistem penjemputan di titik kumpul (meeting point) strategis yang telah ditentukan, bukan penjemputan langsung ke alamat rumah. Berikut daftar area titik jemput berdasarkan kota:",
+               points: [
+                    {
+                         label: "Malang",
+                         text: "Bundaran SMPN 5 dan area Soekarno-Hatta (Suhat).",
+                    },
+                    {
+                         label: "Batu",
+                         text: "Area Alun-Alun Kota Batu.",
+                    },
+                    {
+                         label: "Pandaan",
+                         text: "Area Bypass atau Perempatan Pandaan.",
+                    },
+                    {
+                         label: "Surabaya",
+                         text: "Area Pakuwon (Surabaya Barat), Tunjungan (Surabaya Tengah), dan Rungkut (Surabaya Timur).",
+                    },
+                    {
+                         label: "Bandara",
+                         text: "Bandara Internasional Juanda.",
+                    },
+               ],
+               closing:
+                    "Untuk lokasi titik kumpul yang paling dekat dan akurat, admin kami akan mengonfirmasinya secara langsung melalui WhatsApp sebelum jadwal keberangkatan.",
           },
           {
                question: "Bagaimana cara melakukan pemesanan sewa mobil di Raincarnation?",
                answer:
-                    "Klik tombol WhatsApp yang tersedia, sebutkan tanggal, rute, dan jenis armada yang Anda butuhkan, lalu admin kami akan mengonfirmasi ketersediaan dan total biaya.",
+                    "Klik tombol WhatsApp yang tersedia, sebutkan tanggal, rute, dan jenis armada yang Anda butuhkan, lalu admin kami akan segera mengonfirmasi ketersediaan unit beserta total biayanya.",
           },
-     ],
+     ] satisfies FaqItem[],
 };
-

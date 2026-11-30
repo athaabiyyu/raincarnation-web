@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { sewaMobilPackages } from "@/constants/sewa-mobil";
 import type { Armada } from "@/types/armada";
 import type { PaketSewa } from "@/types/paket-sewa";
 import type { RuteCarter } from "@/types/rute-carter";
@@ -84,8 +83,6 @@ export default function SewaMobilPackages({
      ruteCarter,
      whatsapp,
 }: SewaMobilPackagesProps) {
-     const content = sewaMobilPackages;
-
      if (prices.length === 0) return null;
 
      const orderedPrices = [...prices].sort(
@@ -117,12 +114,12 @@ export default function SewaMobilPackages({
                                    Malang - Batu
                               </Link>{" "}
                               dan{" "}
-                             <Link
+                              <Link
                                    href="/sewa-mobil-surabaya"
                                    className="font-bold text-primary transition-colors hover:text-primary-container"
                               >
                                    Surabaya
-                              </Link>{" "}
+                              </Link>
                               , dengan rute yang bisa disesuaikan.
                          </p>
                     </div>
@@ -144,6 +141,9 @@ export default function SewaMobilPackages({
                               const formatted =
                                    startingPrice > 0 ? formatPrice(String(startingPrice)) : null;
                               const unit = decodeHtml(item.acf?.satuan ?? "").trim();
+                              const isLepasKunci = decodeHtml(item.title)
+                                   .toLowerCase()
+                                   .includes("lepas kunci");
 
                               return (
                                    <div
@@ -186,6 +186,15 @@ export default function SewaMobilPackages({
                                                             </li>
                                                        ))}
                                                   </ul>
+                                             )}
+
+                                             {isLepasKunci && (
+                                                  <Link
+                                                       href="/syarat-sewa-mobil-lepas-kunci"
+                                                       className="font-label-md text-label-md font-semibold text-on-surface-variant transition-colors hover:text-primary hover:underline hover:underline-offset-4"
+                                                  >
+                                                       Lihat syarat sewa lepas kunci →
+                                                  </Link>
                                              )}
                                         </div>
 

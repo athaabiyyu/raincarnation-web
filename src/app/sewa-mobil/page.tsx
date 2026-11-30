@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import SewaMobilHero from "@/components/sections/SewaMobilHero";
+import SewaMobilCities from "@/components/sections/SewaMobilCities";
 import SewaMobilPackages from "@/components/sections/SewaMobilPackages";
 import SewaMobilFleet from "@/components/sections/SewaMobilFleet";
 import SewaMobilPillars from "@/components/sections/SewaMobilPillars";
@@ -19,7 +22,7 @@ import type { RuteCarter } from "@/types/rute-carter";
 
 const title = "Sewa Mobil dengan Sopir & Lepas Kunci | Raincarnation";
 const description =
-     "Sewa mobil dengan sopir atau lepas kunci di Malang, Batu, Surabaya. Admin 24 jam via WhatsApp.";
+     "Sewa mobil dengan sopir (All In, Non All In, Carter Drop Off) di Malang, Batu, Surabaya. Lepas kunci di Malang dan Batu. Tanya tarif via WhatsApp.";
 
 export const metadata: Metadata = {
      title,
@@ -85,7 +88,7 @@ export default async function SewaMobilPage() {
           : undefined;
 
      const serviceLd = {
-          "@context": "https://schema.org",
+          "@context": "https://schema.org", 
           "@type": "Service",
           name: "Sewa Mobil dengan Sopir atau Lepas Kunci - Raincarnation",
           serviceType: "Sewa mobil dengan sopir dan lepas kunci",
@@ -213,11 +216,31 @@ export default async function SewaMobilPage() {
                     }}
                />
 
+               <nav
+                    aria-label="Breadcrumb"
+                    className="mx-auto max-w-6xl px-gutter pt-space-md"
+               >
+                    <ol className="flex items-center gap-1.5 text-xs text-on-surface-variant sm:text-sm">
+                         <li className="shrink-0">
+                              <Link href="/" className="hover:text-primary hover:underline">
+                                   Beranda
+                              </Link>
+                         </li>
+                         <li aria-hidden="true" className="shrink-0">
+                              <ChevronRight className="h-3.5 w-3.5" />
+                         </li>
+                         <li aria-current="page" className="font-semibold text-on-surface">
+                              Sewa Mobil
+                         </li>
+                    </ol>
+               </nav>
+
                <SewaMobilHero
                     whatsapp={whatsapp}
                     routes={ruteCarter}
                     fleet={fleet}
                />
+               <SewaMobilCities />
 
                <SewaMobilPackages
                     prices={prices}

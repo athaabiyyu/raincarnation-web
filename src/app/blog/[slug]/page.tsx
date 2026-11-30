@@ -70,8 +70,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
                modifiedTime: post.modified,
                images: [{ url: image, alt: post.featured_image?.alt || title }],
           },
-          // SEMENTARA: hapus baris robots ini saat artikel asli siap diindeks.
-          robots: { index: false, follow: true },
      };
 }
 

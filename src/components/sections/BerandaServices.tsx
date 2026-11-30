@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, SquareArrowOutUpRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { berandaServices } from "@/constants/beranda";
 import type { BerandaServiceIcon } from "@/constants/beranda";
 
@@ -78,16 +78,16 @@ export default function BerandaServices() {
                                                   <div className="flex items-center justify-between gap-3">
                                                        <div
                                                             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-xs transition-all duration-300 ${isSecondary
-                                                                 ? "bg-secondary/15 text-secondary group-hover:bg-secondary group-hover:text-on-secondary"
-                                                                 : "bg-surface-container-high text-primary group-hover:bg-primary-container group-hover:text-on-primary"
+                                                                      ? "bg-secondary/15 text-secondary group-hover:bg-secondary group-hover:text-on-secondary"
+                                                                      : "bg-surface-container-high text-primary group-hover:bg-primary-container group-hover:text-on-primary"
                                                                  }`}
                                                        >
                                                             <Icon className="h-6 w-6 shrink-0" />
                                                        </div>
                                                        <span
                                                             className={`inline-flex items-center rounded-full px-3 py-1 font-label-sm text-label-sm font-bold ring-1 ${isSecondary
-                                                                 ? "bg-secondary/10 text-secondary ring-secondary/20"
-                                                                 : "bg-surface-container text-primary ring-primary/20"
+                                                                      ? "bg-secondary/10 text-secondary ring-secondary/20"
+                                                                      : "bg-surface-container text-primary ring-primary/20"
                                                                  }`}
                                                        >
                                                             {item.tag}
@@ -118,17 +118,20 @@ export default function BerandaServices() {
                                                                  {typeof point === "string" ? (
                                                                       <span>{point}</span>
                                                                  ) : (
-                                                                      <Link
-                                                                           href={point.href}
-                                                                           className="inline-flex items-start gap-1.5 hover:text-on-surface"
-                                                                      >
-                                                                           {point.text}
-                                                                           <SquareArrowOutUpRight
-                                                                                size={14}
-                                                                                className="mt-1 shrink-0 text-primary"
-                                                                                aria-hidden="true"
-                                                                           />
-                                                                      </Link>
+                                                                      <span>
+                                                                           {point.text}.{" "}
+                                                                           <Link
+                                                                                href={point.href}
+                                                                                className="group/link inline-flex items-center gap-1 font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary/80 hover:decoration-primary"
+                                                                           >
+                                                                                <span>Lihat syarat lengkap</span>
+                                                                                <ArrowRight
+                                                                                     size={14}
+                                                                                     className="shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5"
+                                                                                     aria-hidden="true"
+                                                                                />
+                                                                           </Link>
+                                                                      </span>
                                                                  )}
                                                             </li>
                                                        ))}
