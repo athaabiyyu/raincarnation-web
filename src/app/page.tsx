@@ -26,10 +26,9 @@ import { capitalizeFirst } from "@/utils/capitalize-first";
 import { decodeHtml } from "@/utils/decode-html";
 import { getRoutePairs } from "@/utils/route-pairs";
 
-
-const title = "Raincarnation: Sewa Mobil & Travel Malang, Batu, Surabaya";
+const title = "Sewa Mobil & Travel Malang, Batu, Surabaya | Raincarnation";
 const description =
-     "Sewa mobil dengan sopir di Malang, Batu, dan Surabaya; lepas kunci di Malang dan Batu. Travel per kursi antar kota. Pesan lewat admin WhatsApp.";
+     "Sewa mobil sopir & lepas kunci di Malang, Batu, Surabaya, serta travel per kursi rute Batu, Malang, Surabaya, Juanda, dan Pandaan. Pesan via WhatsApp.";
 
 export const metadata: Metadata = {
      title,
@@ -54,7 +53,54 @@ export const metadata: Metadata = {
      },
 };
 
-function buildAutoRentalJsonLd(config: SiteConfig) {
+function parsePrice(value: unknown): number | null {
+     if (typeof value === "number") {
+          return Number.isFinite(value) && value > 0 ? value : null;
+     }
+     if (typeof value === "string") {
+          const digits = value.replace(/[^\d]/g, "");
+          if (!digits) return null;
+          const num = Number(digits);
+          return Number.isFinite(num) && num > 0 ? num : null;
+     }
+     return null;
+}
+
+function formatRupiah(amount: number): string {
+     return `Rp ${new Intl.NumberFormat("id-ID").format(amount)}`;
+}
+
+function getMinArmadaPrice(armada: Armada[]): number | null {
+     const prices = armada
+          .flatMap((item) => [
+               item.acf?.harga,
+               item.acf?.harga_all_in,
+               item.acf?.harga_non_all_in,
+          ])
+          .map(parsePrice)
+          .filter((price): price is number => price !== null);
+
+     return prices.length > 0 ? Math.min(...prices) : null;
+}
+
+function getMinRoutePrice(routes: Route[]): number | null {
+     const prices = routes
+          .flatMap((item) => {
+               const raw = item as unknown as Record<string, unknown>;
+               const acf = raw.acf as Record<string, unknown> | undefined;
+               return [acf?.harga, acf?.tarif, raw.harga, raw.tarif, raw.price];
+          })
+          .map(parsePrice)
+          .filter((price): price is number => price !== null);
+
+     return prices.length > 0 ? Math.min(...prices) : null;
+}
+
+function buildBusinessJsonLd(
+     config: SiteConfig,
+     minArmadaPrice: number | null,
+     minRoutePrice: number | null,
+) {
      const { contact, address, social } = config;
      const latitude = Number(address?.latitude);
      const longitude = Number(address?.longitude);
@@ -71,15 +117,24 @@ function buildAutoRentalJsonLd(config: SiteConfig) {
           "https://www.threads.com/@raincarnation.indonesia",
      ].filter(Boolean);
 
+     const availableMinPrices = [minArmadaPrice, minRoutePrice].filter(
+          (price): price is number => price !== null,
+     );
+     const overallMinPrice =
+          availableMinPrices.length > 0 ? Math.min(...availableMinPrices) : null;
+
      return {
           "@context": "https://schema.org",
-          "@type": "AutoRental",
+          "@type": ["AutoRental", "TravelAgency"],
           "@id": `${siteConfig.url}/#business`,
           name: siteConfig.name,
           url: siteConfig.url,
           logo: `${siteConfig.url}/logo.webp`,
           image: `${siteConfig.url}/images/og-sewa-mobil.jpg`,
           description,
+          ...(overallMinPrice
+               ? { priceRange: `Mulai ${formatRupiah(overallMinPrice)}` }
+               : {}),
           ...(contact?.whatsapp ? { telephone: `+${contact.whatsapp}` } : {}),
           address: {
                "@type": "PostalAddress",
@@ -114,7 +169,7 @@ function buildAutoRentalJsonLd(config: SiteConfig) {
                closes: "22:00",
           },
           department: {
-               "@type": "AutoRental",
+               "@type": ["AutoRental", "TravelAgency"],
                name: `${siteConfig.name} - Garasi Surabaya`,
                address: {
                     "@type": "PostalAddress",
@@ -149,8 +204,51 @@ function buildAutoRentalJsonLd(config: SiteConfig) {
                { "@type": "AdministrativeArea", name: "Kota Malang" },
                { "@type": "AdministrativeArea", name: "Kota Batu" },
                { "@type": "AdministrativeArea", name: "Kota Surabaya" },
+               { "@type": "AdministrativeArea", name: "Pandaan" },
                { "@type": "Place", name: "Bandara Juanda" },
           ],
+          hasOfferCatalog: {
+               "@type": "OfferCatalog",
+               name: "Layanan Sewa Mobil & Travel Raincarnation",
+               itemListElement: [
+                    {
+                         "@type": "Offer",
+                         itemOffered: {
+                              "@type": "Service",
+                              name: "Sewa Mobil (Sopir & Lepas Kunci)",
+                              description:
+                                   "Sewa mobil dengan sopir di Malang, Batu, Surabaya, serta lepas kunci di Malang dan Batu.",
+                         },
+                         ...(minArmadaPrice
+                              ? {
+                                   priceSpecification: {
+                                        "@type": "PriceSpecification",
+                                        minPrice: minArmadaPrice,
+                                        priceCurrency: "IDR",
+                                   },
+                              }
+                              : {}),
+                    },
+                    {
+                         "@type": "Offer",
+                         itemOffered: {
+                              "@type": "Service",
+                              name: "Travel Antar Kota per Kursi",
+                              description:
+                                   "Layanan travel per kursi rute Batu, Malang, Surabaya, Juanda, dan Pandaan.",
+                         },
+                         ...(minRoutePrice
+                              ? {
+                                   priceSpecification: {
+                                        "@type": "PriceSpecification",
+                                        minPrice: minRoutePrice,
+                                        priceCurrency: "IDR",
+                                   },
+                              }
+                              : {}),
+                    },
+               ],
+          },
      };
 }
 
@@ -219,7 +317,13 @@ export default async function HomePage() {
           loadRuteCarter(),
      ]);
      const whatsapp = config.contact?.whatsapp ?? "";
-     const autoRentalJsonLd = buildAutoRentalJsonLd(config);
+     const minArmadaPrice = getMinArmadaPrice(armada);
+     const minRoutePrice = getMinRoutePrice(routes);
+     const businessJsonLd = buildBusinessJsonLd(
+          config,
+          minArmadaPrice,
+          minRoutePrice,
+     );
      const pairs = getRoutePairs(routes);
 
      const fleet = armada.map((item) => ({
@@ -245,7 +349,7 @@ export default async function HomePage() {
           <RouteSearchForm
                pairs={pairs}
                whatsapp={whatsapp}
-               headingLevel="h2"
+               headingLevel="h3"
                bare
           />
      );
@@ -256,7 +360,7 @@ export default async function HomePage() {
                whatsapp={whatsapp}
                embedded
                bare
-               headingLevel="h2"
+               headingLevel="h3"
           />
      );
 
@@ -265,7 +369,7 @@ export default async function HomePage() {
                <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
-                         __html: JSON.stringify(autoRentalJsonLd).replace(/</g, "\\u003c"),
+                         __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
                     }}
                />
                <script
@@ -286,6 +390,8 @@ export default async function HomePage() {
                {(hasReguler || hasCarter) && (
                     <section className="w-full pb-space-xl">
                          <div className="mx-auto max-w-6xl px-gutter">
+                              <h2 className="sr-only">Form Pemesanan Sewa Mobil dan Travel</h2>
+
                               {hasReguler && hasCarter ? (
                                    <BerandaBookingTabs
                                         regulerLabel={berandaBooking.regulerTab}
@@ -310,7 +416,6 @@ export default async function HomePage() {
                     variant="home"
                     seeAllHref="/armada"
                />
-
 
                {whatsapp && routes.length > 0 && (
                     <FeaturedRoutes

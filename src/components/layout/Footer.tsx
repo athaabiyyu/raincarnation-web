@@ -33,14 +33,14 @@ export default async function Footer() {
                                    {c.description}
                               </p>
                               <div className="max-w-md">
-                                   <h2 className={headingClass}>
+                                   <p className={headingClass}>
                                         <MapPin
                                              size={16}
                                              className="shrink-0 text-primary"
                                              aria-hidden="true"
                                         />
                                         {footerLocations.title}
-                                   </h2>
+                                   </p>
                                    <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
                                         {footerLocations.items.map((loc) => (
                                              <li key={loc.name}>
@@ -54,14 +54,14 @@ export default async function Footer() {
 
                          {/* Layanan & navigasi */}
                          <div className="lg:col-span-3">
-                              <h2 className={headingClass}>
+                              <p className={headingClass}>
                                    <Bus
                                         size={16}
                                         className="shrink-0 text-primary"
                                         aria-hidden="true"
                                    />
                                    {c.servicesTitle}
-                              </h2>
+                              </p>
                               <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
                                    {c.serviceLinks.map((link) => (
                                         <li key={link.href}>
@@ -79,14 +79,14 @@ export default async function Footer() {
                          {/* Pusat dukungan, hanya bila ada nomor WA */}
                          {whatsapp && (
                               <div className="space-y-space-md lg:col-span-4">
-                                   <h2 className={headingClass}>
+                                   <p className={headingClass}>
                                         <Headset
                                              size={16}
                                              className="shrink-0 text-primary"
                                              aria-hidden="true"
                                         />
                                         {c.supportTitle}
-                                   </h2>
+                                   </p>
                                    <div className="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant">
                                         <p className="font-bold text-on-surface">{c.whatsappLabel}</p>
                                         <p className="whitespace-nowrap font-label-md text-label-md font-bold text-primary">

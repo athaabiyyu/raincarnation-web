@@ -57,8 +57,7 @@ export default function BerandaHero({ unitCount = 0 }: BerandaHeroProps) {
                                    src={berandaHero.image.src}
                                    alt={berandaHero.image.alt}
                                    fill
-                                   priority
-                                   sizes="(min-width: 1024px) 560px, 100vw"
+                                   sizes="560px"
                                    className="object-cover"
                               />
                               <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" />
