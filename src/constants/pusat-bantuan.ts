@@ -65,7 +65,7 @@ export const pusatBantuanFaq = {
                     {
                          question: "Apa saja yang termasuk dalam tarif sewa mobil?",
                          answer:
-                              "Sewa Mobil All In (1 hari): unit, BBM, driver, dan parkir; untuk rute luar kota ditambah tol. Sewa Mobil Lepas Kunci (12 jam): unit dan biaya cuci, tidak termasuk ongkos pengantaran. Rincian Carter Drop Off 1 Arah dikonfirmasi admin.",
+                              "All In (per hari): unit, BBM, sopir, makan sopir, tol, dan parkir. Non All In (per hari): unit, BBM, dan sopir. Lepas Kunci (per 12 jam): unit dan biaya cuci, tidak termasuk ongkos pengantaran. Carter Drop Off 1 Arah (per rute): unit, BBM, dan sopir.",
                     },
                     {
                          question: "Apa syarat sewa mobil Lepas Kunci?",
@@ -80,7 +80,7 @@ export const pusatBantuanFaq = {
                     {
                          question: "Apakah travel reguler dijemput ke alamat?",
                          answer:
-                              "Travel reguler kami door to door, kecuali Pandaan. Titik jemput disepakati lewat admin WhatsApp.",
+                              "Travel kami menjemput dan mengantar penumpang di titik tertentu di tiap kota. Titik pastinya dikonfirmasi admin lewat WhatsApp.",
                     },
                     {
                          question: "Apakah mobil sewa bisa diantar ke tempat saya?",
@@ -141,11 +141,11 @@ export const pusatBantuanAreas = {
      description:
           "Titik jemput dan antar disepakati lewat admin WhatsApp sebelum berangkat.",
      items: [
-          { name: "Malang", detail: "Travel reguler door to door dan sewa mobil." },
-          { name: "Batu", detail: "Travel reguler door to door dan sewa mobil." },
-          { name: "Surabaya", detail: "Travel reguler door to door dan sewa mobil." },
-          { name: "Juanda", detail: "Travel reguler, titik jemput dikonfirmasi admin." },
-          { name: "Pandaan", detail: "Travel reguler, tidak door to door; titik dikonfirmasi admin." },
+          { name: "Malang", detail: "Travel di titik bundaran SMPN 5 dan Suhat, serta sewa mobil." },
+          { name: "Batu", detail: "Travel di titik alun-alun Batu, serta sewa mobil." },
+          { name: "Surabaya", detail: "Travel di titik Pakuwon, Tunjungan, dan Rungkut, serta sewa mobil." },
+          { name: "Juanda", detail: "Travel di titik Bandara Juanda." },
+          { name: "Pandaan", detail: "Tujuan travel, diantar di area bypass atau perempatan Pandaan." },
      ],
 };
 

@@ -59,6 +59,17 @@ function price(values: Array<string | undefined>): string {
 	return formatRupiah(lowest) ?? "";
 }
 
+function sortByLowestPrice(armada: Armada[]): Armada[] {
+	const lowest = (item: Armada) =>
+		lowestPrice([
+			item.acf?.harga,
+			item.acf?.harga_all_in,
+			item.acf?.harga_non_all_in,
+		]) ?? Number.MAX_SAFE_INTEGER;
+
+	return [...armada].sort((a, b) => lowest(a) - lowest(b));
+}
+
 function buildFaqs(armada: Armada[]): FaqItem[] {
 	const lepasKunci = price(armada.map((item) => item.acf?.harga));
 	const bulanan = price(
@@ -141,6 +152,11 @@ function buildFaqs(armada: Armada[]): FaqItem[] {
 			question: "Apakah ada unit matic?",
 			answer:
 				"Ada. Unit matic dan mobil listrik tersedia di Malang dan Batu. Pilihan unitnya bisa dilihat di bagian Pilihan Unit di halaman ini, dan ketersediaan dikonfirmasi admin lewat WhatsApp.",
+		},
+		{
+			question: "Apakah sewa mobil di Malang bisa dipesan 24 jam?",
+			answer:
+				"Bisa. Admin kami melayani chat WhatsApp 24 jam. Layanan sewa mobilnya berjalan pukul 05.00 sampai 22.00.",
 		},
 		{
 			question: "Bagaimana cara memesan sewa mobil di Malang dan Batu?",
@@ -391,7 +407,7 @@ export default async function SewaMobilMalangPage() {
 				badge="RENTAL MOBIL TERPERCAYA DI JAWA TIMUR"
 				titleStart="Sewa Mobil Malang & Batu"
 				titleHighlight="Lepas Kunci atau dengan Sopir"
-				intro="Raincarnation melayani sewa mobil di Malang dan Batu, dengan sopir atau lepas kunci. Kantor dan garasi kami ada di Kota Batu dan melayani pengantaran area Malang. Kami juga menyediakan unit matic dan mobil listrik."
+				intro="Raincarnation melayani sewa mobil murah di Malang dan Batu, dengan sopir atau lepas kunci. Harga dan rincian tiap paket tertulis jelas. Kantor dan garasi kami ada di Kota Batu dan melayani pengantaran area Malang."
 				whatsapp={whatsapp}
 				whatsappMessage="Halo Admin Raincarnation, saya ingin tanya sewa mobil di Malang dan Batu."
 				fleetAnchorId="#pilihan-armada"
@@ -405,7 +421,7 @@ export default async function SewaMobilMalangPage() {
 
 			<SewaMobilCityInfo blocks={serviceBlocks} tone="low" />
 			<SewaMobilFleet
-				armada={armada}
+				armada={sortByLowestPrice(armada)}
 				whatsapp={whatsapp}
 				title="Pilihan Unit Sewa Mobil Malang & Batu"
 				description="Pilih unit sesuai jumlah penumpang dan bagasi, untuk lepas kunci maupun dengan sopir. Tanyakan ketersediaan dan tarifnya lewat WhatsApp."

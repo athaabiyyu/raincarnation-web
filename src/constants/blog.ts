@@ -44,7 +44,7 @@ export const blogSidebar = {
                {
                     question: "Apakah travel reguler dijemput ke alamat?",
                     answer:
-                         "Travel reguler kami door to door, kecuali Pandaan. Titik jemput disepakati lewat admin WhatsApp.",
+                         "Travel kami menjemput dan mengantar penumpang di titik tertentu di tiap kota. Titik pastinya dikonfirmasi admin lewat WhatsApp.",
                },
                {
                     question: "Apakah mobil sewa bisa diantar?",
