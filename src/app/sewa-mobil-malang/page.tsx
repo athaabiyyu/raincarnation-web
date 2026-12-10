@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CheckCircle, Clock, Key, UserCheck } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle, Clock, Key, UserCheck, ChevronRight } from "lucide-react";
 import SewaMobilCityHero, {
 	type FeatureItem,
 } from "@/components/sections/SewaMobilCityHero";
@@ -201,28 +202,42 @@ const detailBlocks: CityInfoBlock[] = [
 	},
 ];
 
-const heroFeatures: FeatureItem[] = [
-	{
-		icon: <Key className="size-5 text-primary" />,
-		tag: "Lepas Kunci",
-		title: "Tanpa Sopir, Per 12 Jam",
-	},
-	{
-		icon: <UserCheck className="size-5 text-primary" />,
-		tag: "Dengan Sopir",
-		title: "All In & Non All In",
-	},
-	{
-		icon: <CheckCircle className="size-5 text-primary" />,
-		tag: "Unit Matic",
-		title: "Tersedia",
-	},
-	{
-		icon: <Clock className="size-5 text-primary" />,
-		tag: "Admin WhatsApp",
-		title: "Chat 24 Jam",
-	},
-];
+function buildHeroFeatures(armada: Armada[]): FeatureItem[] {
+	const lepasKunci = price(armada.map((item) => item.acf?.harga));
+	const denganSopir = price(
+		armada.flatMap((item) => [
+			item.acf?.harga_all_in,
+			item.acf?.harga_non_all_in,
+		]),
+	);
+
+	return [
+		{
+			icon: <Key className="size-5 text-primary" />,
+			tag: "Lepas Kunci",
+			title: lepasKunci
+				? `Mulai ${lepasKunci} / 12 Jam`
+				: "Tanpa Sopir, Per 12 Jam",
+		},
+		{
+			icon: <UserCheck className="size-5 text-primary" />,
+			tag: "Dengan Sopir",
+			title: denganSopir
+				? `Mulai ${denganSopir} / Hari`
+				: "All In & Non All In",
+		},
+		{
+			icon: <CheckCircle className="size-5 text-primary" />,
+			tag: "Unit Matic",
+			title: "Tersedia",
+		},
+		{
+			icon: <Clock className="size-5 text-primary" />,
+			tag: "Admin WhatsApp",
+			title: "Chat 24 Jam",
+		},
+	];
+}
 
 export default async function SewaMobilMalangPage() {
 	const [config, armada] = await Promise.all([
@@ -238,7 +253,7 @@ export default async function SewaMobilMalangPage() {
 
 	const serviceLd = {
 		"@context": "https://schema.org",
-		"@type": "TransportationService",
+		"@type": "Service",
 		name: "Sewa Mobil Malang & Batu - Raincarnation",
 		serviceType: "Sewa mobil dengan sopir dan lepas kunci",
 		description,
@@ -348,6 +363,30 @@ export default async function SewaMobilMalangPage() {
 				}}
 			/>
 
+			<nav aria-label="Breadcrumb" className="mx-auto max-w-6xl px-gutter pt-space-md">
+				<ol className="flex items-center gap-1.5 text-xs text-on-surface-variant sm:text-sm">
+					<li className="shrink-0">
+						<Link href="/" className="hover:text-primary hover:underline">
+							Beranda
+						</Link>
+					</li>
+					<li aria-hidden="true" className="shrink-0">
+						<ChevronRight className="h-3.5 w-3.5" />
+					</li>
+					<li className="shrink-0">
+						<Link href="/sewa-mobil" className="hover:text-primary hover:underline">
+							Sewa Mobil
+						</Link>
+					</li>
+					<li aria-hidden="true" className="shrink-0">
+						<ChevronRight className="h-3.5 w-3.5" />
+					</li>
+					<li aria-current="page" className="truncate font-semibold text-on-surface">
+						Sewa Mobil Malang & Batu
+					</li>
+				</ol>
+			</nav>
+
 			<SewaMobilCityHero
 				badge="RENTAL MOBIL TERPERCAYA DI JAWA TIMUR"
 				titleStart="Sewa Mobil Malang & Batu"
@@ -356,7 +395,7 @@ export default async function SewaMobilMalangPage() {
 				whatsapp={whatsapp}
 				whatsappMessage="Halo Admin Raincarnation, saya ingin tanya sewa mobil di Malang dan Batu."
 				fleetAnchorId="#pilihan-armada"
-				features={heroFeatures}
+				features={buildHeroFeatures(armada)}
 				bottomLink={{
 					before: "Butuh sewa mobil di Surabaya?",
 					label: "Lihat Sewa Mobil Surabaya",

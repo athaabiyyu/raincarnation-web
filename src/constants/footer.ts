@@ -6,6 +6,7 @@ export const footerContent = {
      servicesTitle: "Layanan & Navigasi",
      serviceLinks: [
           { label: "Sewa Mobil", href: "/sewa-mobil" },
+          { label: "Sewa Mobil Malang", href: "/sewa-mobil-malang" },
           { label: "Travel (per kursi)", href: "/travel" },
           { label: "Pilihan Armada", href: "/armada" },
           { label: "Info Rute & Tips", href: "/blog" },

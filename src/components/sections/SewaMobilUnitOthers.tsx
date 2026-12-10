@@ -40,7 +40,7 @@ export default function SewaMobilUnitOthers({
                     )}
 
                     {/* Navigation Link Kembali */}
-                    <div className="pt-2">
+                    <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                          <Link
                               href="/sewa-mobil"
                               className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 transition-colors hover:text-emerald-800 hover:underline"
@@ -48,6 +48,15 @@ export default function SewaMobilUnitOthers({
                               <ChevronLeft size={18} aria-hidden="true" />
                               <span>Kembali ke Sewa Mobil</span>
                          </Link>
+                         <p className="text-sm text-on-surface-variant">
+                              Butuh mobil di Malang atau Batu?{" "}
+                              <Link
+                                   href="/sewa-mobil-malang"
+                                   className="font-bold text-emerald-700 underline hover:text-emerald-800"
+                              >
+                                   Lihat Sewa Mobil Malang &amp; Batu
+                              </Link>
+                         </p>
                     </div>
 
                </div>
