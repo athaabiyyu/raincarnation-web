@@ -19,9 +19,9 @@ export type FaqItem = {
 };
 
 export const berandaHero = {
-     titleStart: "Sewa Mobil",
-     titleHighlight: "Malang, Batu & Surabaya",
-     titleEnd: "dan Travel Antar Kota",
+     titleStart: "Sewa Mobil & Travel Antar Kota",
+     titleHighlight: "di Malang, Batu & Surabaya",
+     titleEnd: "",
      image: {
           src: "/images/og-sewa-mobil.jpg",
           alt: "Armada sewa mobil Raincarnation Indonesia",
@@ -33,7 +33,7 @@ export const berandaHero = {
                "Dengan sopir di Malang, Batu, dan Surabaya; lepas kunci di Malang dan Batu. Rute bebas lewat pilihan rute custom.",
      },
      description:
-          "Butuh kendaraan untuk wisata, perjalanan bisnis, atau keperluan keluarga? Temukan pilihan sewa mobil di Malang, Batu, dan Surabaya serta layanan travel antar kota untuk rencana perjalanan Anda.",
+          "Butuh kendaraan untuk perjalanan di Malang, Batu, atau Surabaya? Sewa mobil dengan sopir tersedia di ketiga kota, sedangkan lepas kunci tersedia di Malang dan Batu. Untuk travel per kursi, pilih rute dan titik jemput yang tersedia.",
      unitLabel: "Armada siap digunakan",
      stats: [
           { value: "24 Jam", label: "Admin via WhatsApp" },
@@ -56,7 +56,7 @@ export const berandaServices = {
                tag: "SEWA MOBIL",
                title: "Sewa Mobil Malang, Batu & Surabaya",
                description:
-                    "Dengan sopir atau lepas kunci sesuai kebutuhan Anda.",
+                    "Dengan sopir di Malang, Batu, dan Surabaya; lepas kunci di Malang dan Batu.",
                points: [
                     "Dengan Driver : Paket All In (Unit, BBM, Driver, Makan driver, Tol, Parkir) atau Non All In (Unit, BBM, Driver)",
                     "Lepas Kunci : 12 jam, bulanan, atau tahunan (Malang dan Batu)",
@@ -77,11 +77,11 @@ export const berandaServices = {
                     "Perjalanan antarkota per kursi untuk rute tetap.",
                points: [
                     "Tarif per kursi, tol dan parkir sudah termasuk",
-                    "Dijemput di titik tertentu di tiap kota",
+                    "Dijemput dan diantar di titik tertentu di tiap kota",
                     "Rute tetap: Malang, Batu, Surabaya, Pandaan, Juanda",
                ],
                button: "Lihat Jadwal & Rute Travel",
-               href: "#rute-travel",
+               href: "/travel",
                featured: false,
           },
      ] satisfies {
@@ -143,9 +143,9 @@ export const berandaWhy = {
           },
           {
                icon: "smile",
-               title: "Chat Admin 24 Jam",
+               title: "Admin WhatsApp 24 Jam",
                description:
-                    "Admin bisa dihubungi lewat WhatsApp kapan saja.",
+                    "Hubungi admin lewat WhatsApp kapan saja, 24 jam setiap hari.",
           },
           {
                icon: "shield-check",
@@ -170,67 +170,22 @@ export const berandaFaq = {
      eyebrow: "PERTANYAAN UMUM",
      title: "Pertanyaan Seputar Sewa Mobil dan Travel",
      description:
-          "Temukan jawaban cepat mengenai layanan sewa mobil, paket driver, lepas kunci, dan travel per kursi di Raincarnation.",
+          "Pilih layanan yang sesuai, cek area dan rute, lalu siapkan pemesanan Anda.",
      items: [
           {
-               question: "Apakah Raincarnation menyediakan layanan sewa mobil dengan driver?",
+               question: "Apa perbedaan sewa mobil dan travel per kursi?",
                answer:
-                    "Ya, kami menyediakan paket sewa mobil dengan driver untuk area Malang, Batu, Surabaya, dan bisa custom rute sesuai keinginan Anda. Hubungi admin lewat WhatsApp untuk menanyakan ketersediaan dan rincian layanan.",
+                    "Sewa mobil menyediakan satu kendaraan untuk perjalanan privat. Dengan sopir tersedia di Malang, Batu, dan Surabaya; lepas kunci tersedia di Malang dan Batu. Travel per kursi mengikuti rute tetap dengan titik jemput dan antar tertentu.",
           },
           {
-               question: "Apakah tersedia sewa mobil lepas kunci (tanpa driver)?",
+               question: "Kapan layanan sewa mobil beroperasi?",
                answer:
-                    "Tersedia di Malang dan Batu, belum di Surabaya. Mobil dikemudikan sendiri dengan pilihan durasi per 12 jam, bulanan, atau tahunan. Dokumen utama berupa KTP dan SIM A yang masih berlaku, disertai syarat tambahan dan deposit. Tanyakan ketersediaan unit ke admin lewat WhatsApp.",
+                    "Layanan sewa mobil beroperasi pukul 05.00 sampai 22.00. Admin WhatsApp dapat dihubungi 24 jam setiap hari.",
           },
           {
-               question: "Apa bedanya sewa mobil All In, Non All In, Lepas Kunci, dan Carter Drop Off?",
+               question: "Apakah travel per kursi menjemput sampai rumah?",
                answer:
-                    "Berikut perbedaan masing-masing paket layanan sewa mobil di Raincarnation:",
-               points: [
-                    {
-                         label: "All In",
-                         text: "Sewa mobil dengan sopir dengan tarif per hari yang sudah termasuk Unit, BBM, Driver, Makan driver, Tol, dan Parkir.",
-                    },
-                    {
-                         label: "Non All In",
-                         text: "Sewa mobil dengan sopir yang hanya mencakup Unit, BBM, dan Driver (belum termasuk tol, parkir, dan makan driver).",
-                    },
-                    {
-                         label: "Lepas Kunci",
-                         text: "Sewa mobil tanpa sopir (setir sendiri) dengan syarat wajib KTP serta SIM A yang masih berlaku.",
-                    },
-                    {
-                         label: "Carter Drop Off 1 Arah",
-                         text: "Satu mobil privat untuk satu rute perjalanan dari kota asal ke kota tujuan dengan sistem tarif per rute.",
-                    },
-               ],
-               closing:
-                    "Tanyakan rincian lengkapnya ke admin kami lewat WhatsApp sesuai rencana perjalanan Anda.",
-          },
-          {
-               question: "Berapa lama durasi sewa mobil yang tersedia?",
-               answer:
-                    "Paket All In dan Non All In dihitung per hari. Paket Lepas Kunci tersedia per 12 jam, bulanan, atau tahunan. Sementara Carter Drop Off dihitung per rute tanpa batas durasi harian. Butuh durasi khusus? Tanyakan langsung ke admin lewat WhatsApp.",
-          },
-          {
-               question: "Berapa harga sewa mobil per hari?",
-               answer:
-                    "Tarif bergantung pada jenis armada, durasi, dan paket yang dipilih. Gunakan form simulasi di bagian atas halaman ini atau tanyakan langsung ke admin lewat WhatsApp.",
-          },
-          {
-               question: "Apa saja jenis armada yang tersedia untuk disewa?",
-               answer:
-                    "Pilihan armada lengkap kami tersedia di halaman Armada, lengkap dengan informasi kapasitas penumpang dan koper. Hubungi admin lewat WhatsApp untuk mengecek ketersediaan unit di tanggal Anda.",
-          },
-          {
-               question: "Apakah ada travel dari dan ke Bandara Juanda?",
-               answer:
-                    "Ada. Rute travel antar-jemput dari dan ke Bandara Internasional Juanda tersedia untuk area Malang, Batu, dan Pandaan. Titik jemput akan dikonfirmasi admin lewat WhatsApp.",
-          },
-          {
-               question: "Apakah travel bisa dijemput sampai rumah?",
-               answer:
-                    "Tidak. Layanan travel kami menggunakan sistem penjemputan di titik kumpul (meeting point) strategis yang telah ditentukan, bukan penjemputan langsung ke alamat rumah. Berikut daftar area titik jemput berdasarkan kota:",
+                    "Tidak. Travel menjemput dan mengantar di titik tertentu, bukan di alamat rumah:",
                points: [
                     {
                          label: "Malang",
@@ -254,12 +209,17 @@ export const berandaFaq = {
                     },
                ],
                closing:
-                    "Untuk lokasi titik kumpul yang paling dekat dan akurat, admin kami akan mengonfirmasinya secara langsung melalui WhatsApp sebelum jadwal keberangkatan.",
+                    "Titik pastinya dikonfirmasi admin lewat WhatsApp sebelum keberangkatan.",
           },
           {
-               question: "Bagaimana cara melakukan pemesanan sewa mobil di Raincarnation?",
+               question: "Di mana saya bisa melihat tarif dan ketersediaan?",
                answer:
-                    "Klik tombol WhatsApp yang tersedia, sebutkan tanggal, rute, dan jenis armada yang Anda butuhkan, lalu admin kami akan segera mengonfirmasi ketersediaan unit beserta total biayanya.",
+                    "Harga yang tersedia ditampilkan pada kartu armada dan rute di halaman ini. Gunakan form pemesanan untuk mengirim tanggal dan kebutuhan perjalanan; admin akan mengonfirmasi ketersediaan serta tarif akhir.",
+          },
+          {
+               question: "Bagaimana cara memesan sewa mobil atau travel?",
+               answer:
+                    "Pilih jenis layanan pada form pemesanan di bagian atas, isi detail perjalanan, lalu kirim permintaan melalui WhatsApp. Admin akan membantu mengonfirmasi pemesanan Anda.",
           },
      ] satisfies FaqItem[],
 };

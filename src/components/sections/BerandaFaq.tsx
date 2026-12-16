@@ -3,9 +3,17 @@
 import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { berandaFaq } from "@/constants/beranda";
+import type { FaqItem } from "@/constants/beranda";
 import FaqContactBox from "@/components/ui/FaqContactBox";
 
-export default function BerandaFaq({ whatsapp }: { whatsapp?: string }) {
+export default function BerandaFaq({
+     whatsapp,
+     items,
+}: {
+     whatsapp?: string;
+     items?: FaqItem[];
+}) {
+     const faqItems = items ?? berandaFaq.items;
      const [openIndex, setOpenIndex] = useState<number | null>(0);
 
      const toggleFaq = (index: number) => {
@@ -30,7 +38,7 @@ export default function BerandaFaq({ whatsapp }: { whatsapp?: string }) {
 
                     {/* Daftar Kartu FAQ */}
                     <div className="space-y-3 md:space-y-space-sm">
-                         {berandaFaq.items.map((item, index) => {
+                         {faqItems.map((item, index) => {
                               const isOpen = openIndex === index;
                               return (
                                    <div

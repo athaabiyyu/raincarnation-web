@@ -1,7 +1,6 @@
-// BELUM DIKONFIRMASI BOS: klaim di file ini bersifat sementara.
 export const footerContent = {
      description:
-          "Raincarnation melayani sewa mobil dengan sopir di Malang, Batu, dan Surabaya, sewa mobil lepas kunci di Malang dan Batu, serta travel per kursi untuk rute Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda. Admin bisa dihubungi lewat WhatsApp 24\u00A0jam.",
+          "Raincarnation melayani sewa mobil dengan sopir di Malang, Batu, dan Surabaya; lepas kunci di Malang dan Batu; serta travel per kursi pada rute tertentu di area Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda. Layanan sewa mobil beroperasi pukul 05.00 sampai 22.00; admin WhatsApp dapat dihubungi 24 jam setiap hari.",
 
      servicesTitle: "Layanan & Navigasi",
      serviceLinks: [

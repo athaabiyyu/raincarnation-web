@@ -13,6 +13,7 @@ import { slimRoutes } from "@/utils/slim-route";
 import { slimRuteCarter } from "@/utils/slim-rute-carter";
 import BerandaBookingTabs from "@/components/ui/BerandaBookingTabs";
 import { berandaBooking, berandaFaq } from "@/constants/beranda";
+import type { FaqItem } from "@/constants/beranda";
 import { siteConfig } from "@/config/site";
 import { getArmadaList } from "@/lib/wordpress/armada";
 import { getSiteConfig } from "@/lib/wordpress/config";
@@ -28,7 +29,7 @@ import { getRoutePairs } from "@/utils/route-pairs";
 
 const title = "Sewa Mobil & Travel Malang, Batu, Surabaya | Raincarnation";
 const description =
-     "Sewa mobil sopir & lepas kunci di Malang, Batu, Surabaya, serta travel per kursi rute Batu, Malang, Surabaya, Juanda, dan Pandaan. Pesan via WhatsApp.";
+     "Sewa mobil dengan sopir di Malang, Batu, dan Surabaya; lepas kunci di Malang dan Batu. Cek rute travel per kursi dan pesan via WhatsApp.";
 
 export const metadata: Metadata = {
      title,
@@ -66,10 +67,6 @@ function parsePrice(value: unknown): number | null {
      return null;
 }
 
-function formatRupiah(amount: number): string {
-     return `Rp ${new Intl.NumberFormat("id-ID").format(amount)}`;
-}
-
 function getMinArmadaPrice(armada: Armada[]): number | null {
      const prices = armada
           .flatMap((item) => [
@@ -101,14 +98,7 @@ function buildBusinessJsonLd(
      minArmadaPrice: number | null,
      minRoutePrice: number | null,
 ) {
-     const { contact, address, social } = config;
-     const latitude = Number(address?.latitude);
-     const longitude = Number(address?.longitude);
-     const hasGeo =
-          Boolean(address?.latitude) &&
-          Boolean(address?.longitude) &&
-          Number.isFinite(latitude) &&
-          Number.isFinite(longitude);
+     const { contact, social } = config;
      const sameAs = [
           social?.instagram,
           social?.tiktok,
@@ -116,12 +106,6 @@ function buildBusinessJsonLd(
           social?.youtube,
           "https://www.threads.com/@raincarnation.indonesia",
      ].filter(Boolean);
-
-     const availableMinPrices = [minArmadaPrice, minRoutePrice].filter(
-          (price): price is number => price !== null,
-     );
-     const overallMinPrice =
-          availableMinPrices.length > 0 ? Math.min(...availableMinPrices) : null;
 
      return {
           "@context": "https://schema.org",
@@ -132,27 +116,15 @@ function buildBusinessJsonLd(
           logo: `${siteConfig.url}/logo.webp`,
           image: `${siteConfig.url}/images/og-sewa-mobil.jpg`,
           description,
-          ...(overallMinPrice
-               ? { priceRange: `Mulai ${formatRupiah(overallMinPrice)}` }
-               : {}),
           ...(contact?.whatsapp ? { telephone: `+${contact.whatsapp}` } : {}),
           address: {
                "@type": "PostalAddress",
-               ...(address?.full ? { streetAddress: address.full } : {}),
-               addressLocality: address?.city || "Batu",
-               addressRegion: address?.province || "Jawa Timur",
-               ...(address?.postal_code ? { postalCode: address.postal_code } : {}),
+               streetAddress: "Jl. Torongrejo, Torongrejo, Kec. Junrejo",
+               addressLocality: "Kota Batu",
+               addressRegion: "Jawa Timur",
+               postalCode: "65325",
                addressCountry: "ID",
           },
-          ...(hasGeo
-               ? {
-                    geo: {
-                         "@type": "GeoCoordinates",
-                         latitude,
-                         longitude,
-                    },
-               }
-               : {}),
           ...(sameAs.length > 0 ? { sameAs } : {}),
           openingHoursSpecification: {
                "@type": "OpeningHoursSpecification",
@@ -179,11 +151,6 @@ function buildBusinessJsonLd(
                     addressRegion: "Jawa Timur",
                     postalCode: "60298",
                     addressCountry: "ID",
-               },
-               geo: {
-                    "@type": "GeoCoordinates",
-                    latitude: -7.319755451312836,
-                    longitude: 112.77812394232852,
                },
                openingHoursSpecification: {
                     "@type": "OpeningHoursSpecification",
@@ -262,25 +229,27 @@ const webSiteJsonLd = {
      publisher: { "@id": `${siteConfig.url}/#business` },
 };
 
-const faqJsonLd = {
-     "@context": "https://schema.org",
-     "@type": "FAQPage",
-     mainEntity: berandaFaq.items.map((item) => {
-          const pointsText = item.points?.length
-               ? " " + item.points.map((p) => `${p.label ? p.label + ": " : ""}${p.text}`).join(" ")
-               : "";
-          const closingText = item.closing ? ` ${item.closing}` : "";
+function buildFaqJsonLd(items: FaqItem[]) {
+     return {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: items.map((item) => {
+               const pointsText = item.points?.length
+                    ? " " + item.points.map((p) => `${p.label ? p.label + ": " : ""}${p.text}`).join(" ")
+                    : "";
+               const closingText = item.closing ? ` ${item.closing}` : "";
 
-          return {
-               "@type": "Question",
-               name: item.question,
-               acceptedAnswer: {
-                    "@type": "Answer",
-                    text: `${item.answer}${pointsText}${closingText}`,
-               },
-          };
-     }),
-};
+               return {
+                    "@type": "Question",
+                    name: item.question,
+                    acceptedAnswer: {
+                         "@type": "Answer",
+                         text: `${item.answer}${pointsText}${closingText}`,
+                    },
+               };
+          }),
+     };
+}
 
 async function loadRoutes(): Promise<Route[]> {
      try {
@@ -325,6 +294,8 @@ export default async function HomePage() {
           minRoutePrice,
      );
      const pairs = getRoutePairs(routes);
+     const faqItems = berandaFaq.items;
+     const faqJsonLd = buildFaqJsonLd(faqItems);
 
      const fleet = armada.map((item) => ({
           id: item.id,
@@ -429,7 +400,7 @@ export default async function HomePage() {
                <BerandaSteps />
 
                <BerandaWhy whatsapp={whatsapp} />
-               <BerandaFaq whatsapp={whatsapp} />
+               <BerandaFaq whatsapp={whatsapp} items={faqItems} />
                <CtaBanner whatsapp={whatsapp} />
           </main>
      );
