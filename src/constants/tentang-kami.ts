@@ -1,8 +1,7 @@
-// BELUM DIKONFIRMASI BOS: seluruh teks halaman ini disalin dari desain Stitch lalu disesuaikan.
-// Angka (120K+, 45+, 99,8%, rating 4,9, respon < 2 menit, 32 titik), izin Kemenhub, Jasa Raharja,
-// GPS, SIM, "24 jam", dan nama PT belum punya dasar. Edit atau hapus sebelum deploy.
-// Fakta terkonfirmasi: travel reguler door to door kecuali Pandaan dan Juanda;
-// sewa mobil bisa diantar, ongkos pengantaran belum termasuk.
+// Klaim tanpa bukti sudah dibuang (11 Des 2026). Tambahkan hanya yang bisa dibuktikan.
+// Fakta: travel dijemput dan diantar di titik tertentu; sewa mobil bisa diantar
+// (ongkos pengantaran belum termasuk); lepas kunci hanya Malang dan Batu;
+// layanan sewa 05.00-22.00, chat admin 24 jam.
 
 export type TentangKamiIcon =
      | "users"
@@ -23,90 +22,88 @@ export type TentangKamiIcon =
 export const tentangKamiMeta = {
      title: "Tentang Raincarnation | Sewa Mobil & Travel Malang",
      description:
-          "Kenali Raincarnation: layanan travel reguler per kursi dan sewa mobil di Malang, Batu, dan Surabaya. Pesan lewat WhatsApp.",
+          "Kenali Raincarnation: travel per kursi dan sewa mobil di Malang, Batu, dan Surabaya. Pesan lewat WhatsApp.",
      ogAlt: "Interior armada Raincarnation",
 };
 
 export const tentangKamiHero = {
-     badge: "Profil Resmi • PT Raincarnation Multi Solusi Transportasi",
-     titleStart: "Menghubungkan Setiap Perjalanan dengan ",
-     titleHighlight: "Kenyamanan",
-     titleEnd: ", Keamanan, & Integritas.",
+     badge: "Tentang Raincarnation",
+     titleStart: "Sewa Mobil dan Travel untuk ",
+     titleHighlight: "Perjalanan",
+     titleEnd: " Anda di Jawa Timur",
      description:
-          "Layanan travel reguler per kursi dan sewa mobil di Malang, Batu, dan Surabaya. Travel reguler door to door (kecuali Pandaan dan Juanda), sewa mobil bisa diantar ke tempat Anda, dan semua pesanan diurus lewat WhatsApp.",
+          "Layanan travel per kursi dan sewa mobil di Malang, Batu, dan Surabaya. Travel menjemput dan mengantar di titik tertentu, sewa mobil bisa diantar ke tempat Anda, dan semua pesanan diurus lewat WhatsApp.",
      whatsappLabel: "Hubungi Admin WhatsApp",
      whatsappMessage:
           "Halo Admin Raincarnation, saya ingin tanya layanan travel dan sewa mobil.",
-     philosophyLabel: "Pelajari Filosofi Kami",
+     philosophyLabel: "Kenali Layanan Kami",
      badges: [
-          { icon: "badge" as TentangKamiIcon, label: "Izin Resmi Kemenhub" },
-          { icon: "heart" as TentangKamiIcon, label: "Proteksi Jasa Raharja" },
-          { icon: "wallet" as TentangKamiIcon, label: "Tanpa Biaya Siluman" },
+          { icon: "message" as TentangKamiIcon, label: "Admin Chat 24 Jam" },
+          { icon: "car" as TentangKamiIcon, label: "Lepas Kunci Malang & Batu" },
+          { icon: "receipt" as TentangKamiIcon, label: "Rincian Paket Jelas" },
      ],
      image: {
           src: "/images/interior-armada.webp",
           alt: "Interior armada Raincarnation",
-          tag: "Standar Eksekutif",
-          rating: "4.9 / 5.0",
-          title: "Santai Sepanjang Jalan",
+          tag: "Armada Raincarnation",
+          rating: "Chat 24 Jam",
+          title: "Pesan Lewat WhatsApp",
           description:
-               "Kabin sejuk, kursi nyaman, dan titik jemput yang dikonfirmasi admin.",
+               "Titik jemput, ketersediaan, dan tarif dikonfirmasi admin.",
      },
 };
 
 export const tentangKamiStats = {
-     eyebrow: "Rekam Jejak Operasional",
-     title: "Kepercayaan Nyata Seluruh Pelanggan",
+     eyebrow: "Sekilas Layanan",
+     title: "Yang Kami Layani",
      items: [
           {
-               icon: "users" as TentangKamiIcon,
-               value: "120K+",
-               label: "Penumpang Bahagia",
-               description:
-                    "Terlayani untuk perjalanan dinas, wisuda, maupun liburan keluarga.",
-          },
-          {
                icon: "route" as TentangKamiIcon,
-               value: "45+",
-               label: "Rute Antarkota Aktif",
+               // Angka rute diisi dari CMS di page.tsx; ini teks cadangan.
+               value: "Antarkota",
+               label: "Rute Travel",
                description:
                     "Menghubungkan Malang, Batu, Surabaya, Juanda, dan Pandaan.",
           },
           {
-               icon: "clock" as TentangKamiIcon,
-               value: "99,8%",
-               label: "Ketepatan Penjemputan",
+               icon: "car" as TentangKamiIcon,
+               value: "4",
+               label: "Pilihan Paket Sewa",
                description:
-                    "Koordinasi penjemputan bersama admin sebelum jadwal berangkat.",
+                    "All In, Non All In, Lepas Kunci, dan Carter Drop Off 1 Arah.",
+          },
+          {
+               icon: "building" as TentangKamiIcon,
+               value: "2",
+               label: "Lokasi Garasi",
+               description: "Garasi di Kota Batu dan Surabaya.",
           },
           {
                icon: "headset" as TentangKamiIcon,
-               value: "24/7",
-               label: "Admin Terpadu",
-               description:
-                    "Admin manusia yang siap mendampingi kebutuhan rute Anda.",
+               value: "24 Jam",
+               label: "Chat Admin",
+               description: "Admin bisa dihubungi lewat WhatsApp kapan saja.",
           },
      ],
 };
 
 export const tentangKamiStory = {
-     eyebrow: "Filosofi & Semangat Kami",
-     title:
-          "Lahir dari Kebutuhan Akan Transportasi Antarkota yang Lebih Memanusiakan Penumpang",
+     eyebrow: "Layanan Kami",
+     title: "Travel per Kursi dan Sewa Mobil dalam Satu Tempat",
      paragraphs: [
-          "Kami memulai Raincarnation dari keresahan nyata para pelaju antarkota: jadwal penjemputan yang molor, kondisi mobil yang pengap, serta tarif tersembunyi yang ditagihkan mendadak di tengah perjalanan.",
-          "Bagi kami, berpindah antarkota bukan sekadar sampai di titik tujuan. Perjalanan adalah ruang istirahat sebelum rapat penting, momen temu rindu bersama keluarga, atau awal dari liburan yang menyenangkan.",
-          "Karena itu kami memadukan pemesanan cepat via WhatsApp, armada terawat, dan pengemudi yang mengutamakan kesopanan dan ketenangan berkendara.",
+          "Raincarnation melayani travel per kursi antar kota untuk rute Malang, Batu, Surabaya, Pandaan, dan Bandara Juanda.",
+          "Untuk sewa mobil, tersedia pilihan dengan sopir di Malang, Batu, dan Surabaya, serta lepas kunci di Malang dan Batu.",
+          "Pemesanan dilakukan lewat WhatsApp. Admin mengonfirmasi ketersediaan, titik jemput, dan tarif sebelum Anda berangkat.",
      ],
      highlights: [
-          { title: "100% Bebas Rokok", description: "Kabin armada bebas aroma tembakau untuk kenyamanan balita dan lansia." },
-          { title: "Lewat Jalur Tol", description: "Waktu tempuh efisien dengan prioritas jalan bebas hambatan bila rute memungkinkan." },
+          { title: "Tol & Parkir Termasuk", description: "Tarif travel per kursi sudah termasuk biaya tol dan parkir." },
+          { title: "Titik Jemput Jelas", description: "Travel menjemput dan mengantar di titik tertentu di tiap kota." },
      ],
      bullets: [
-          "Travel reguler door to door (kecuali Pandaan dan Juanda)",
+          "Travel antar jemput di titik tertentu tiap kota",
           "Sewa mobil bisa diantar, ongkos pengantaran belum termasuk",
           "Tarif jelas per rute, rincian dikonfirmasi admin",
-          "Bagasi untuk tiap penumpang, aturan dikonfirmasi admin",
+          "Bagasi travel: 1 koper atau tas sedang dan 1 tas kabin",
      ],
      image: {
           src: "/images/interior-armada.webp",
@@ -115,61 +112,58 @@ export const tentangKamiStory = {
 };
 
 export const tentangKamiValues = {
-     eyebrow: "Integritas Layanan",
-     title: "4 Pilar Inti Komitmen Raincarnation",
-     description:
-          "Fondasi operasional yang kami jaga setiap hari demi rasa aman Anda dan keluarga.",
+     eyebrow: "Cara Kami Melayani",
+     title: "4 Hal yang Anda Dapatkan",
+     description: "Gambaran layanan sebelum Anda memesan.",
      items: [
           {
-               icon: "shield" as TentangKamiIcon,
-               title: "Keselamatan Tanpa Kompromi",
+               icon: "car" as TentangKamiIcon,
+               title: "Pilihan Sesuai Kebutuhan",
                description:
-                    "Armada diservis rutin dan diperiksa sebelum berangkat, mulai dari ban, rem, hingga wiper. Pengemudi beristirahat berkala untuk mencegah kelelahan.",
-               footer: "Inspeksi Standar 32 Titik Kendaraan",
+                    "Pesan kursi travel, sewa mobil dengan sopir, atau lepas kunci di Malang dan Batu.",
+               footer: "Travel dan Sewa Mobil",
           },
           {
                icon: "receipt" as TentangKamiIcon,
-               title: "Transparansi & Kejujuran Harga",
+               title: "Rincian Sebelum Berangkat",
                description:
-                    "Tarif dan rincian yang termasuk dikonfirmasi admin sebelum Anda berangkat, sehingga tidak ada kejutan di tengah perjalanan.",
-               footer: "Rincian Jelas Sebelum Berangkat",
+                    "Tarif dan hal yang termasuk dalam paket dikonfirmasi admin sebelum Anda berangkat.",
+               footer: "Dikonfirmasi Admin",
           },
           {
                icon: "home" as TentangKamiIcon,
-               title: "Kenyamanan Personal Door to Door",
+               title: "Titik Jemput & Antar yang Jelas",
                description:
-                    "Travel reguler kami menjemput dan mengantar ke alamat Anda (kecuali Pandaan dan Juanda), tanpa perlu ke terminal atau stasiun. Titik jemput disepakati lewat admin.",
-               footer: "Jemput dan Antar ke Alamat",
+                    "Travel kami menjemput dan mengantar penumpang di titik tertentu di tiap kota. Titik pastinya dikonfirmasi admin lewat WhatsApp.",
+               footer: "Dikonfirmasi Sebelum Berangkat",
           },
           {
                icon: "message" as TentangKamiIcon,
-               title: "Respon Cepat & Sentuhan Humanis",
+               title: "Pemesanan via WhatsApp",
                description:
-                    "Reservasi ditangani tim admin lewat WhatsApp yang siap membantu memilih rute, menyesuaikan jam jemput, dan menangani kendala perjalanan.",
-               footer: "Respon Cepat via WhatsApp",
+                    "Admin membantu memilih rute atau paket dan menjawab pertanyaan Anda.",
+               footer: "Chat 24 Jam",
           },
      ],
 };
 
 export const tentangKamiCompany = {
-     badge: "Badan Hukum & Legalitas",
-     title: "Beroperasi Resmi di Bawah PT Raincarnation Multi Solusi Transportasi",
-     description:
-          "Kepercayaan penumpang adalah prioritas kami. Operasional armada Raincarnation berjalan di bawah badan hukum Indonesia.",
+     badge: "Informasi Layanan",
+     title: "Lokasi dan Jam Layanan Raincarnation",
+     description: "Hal yang perlu Anda tahu sebelum memesan.",
      items: [
-          { icon: "building" as TentangKamiIcon, title: "NIB & Izin Kemenhub", description: "Izin operasional angkutan sewa khusus dan antarprovinsi." },
-          { icon: "heart" as TentangKamiIcon, title: "Jasa Raharja", description: "Perlindungan asuransi kecelakaan penumpang." },
-          { icon: "car" as TentangKamiIcon, title: "Armada Terawat", description: "Armada terdata dan dipantau selama perjalanan." },
-          { icon: "idcard" as TentangKamiIcon, title: "Sopir Tersertifikasi", description: "Memiliki SIM sesuai ketentuan dan berlatar belakang bersih." },
+          { icon: "building" as TentangKamiIcon, title: "Garasi Batu", description: "Jl. Torongrejo, Kec. Junrejo, Kota Batu." },
+          { icon: "building" as TentangKamiIcon, title: "Garasi Surabaya", description: "Jl. Baruk Barat VIII No.A-103, Rungkut, Surabaya." },
+          { icon: "clock" as TentangKamiIcon, title: "Jam Layanan Sewa", description: "Pukul 05.00 sampai 22.00. Chat admin 24 jam." },
+          { icon: "idcard" as TentangKamiIcon, title: "Syarat Lepas Kunci", description: "Dokumen utama KTP dan SIM A yang masih berlaku." },
      ],
      summary: {
           title: "Raincarnation",
-          subtitle: "Travel Reguler & Sewa Mobil",
+          subtitle: "Travel & Sewa Mobil",
           rows: [
-               { label: "Entitas Resmi", value: "PT Raincarnation Multi Solusi Transportasi" },
                { label: "Cakupan Wilayah", value: "Malang, Batu, Surabaya, Juanda, Pandaan" },
-               { label: "Jenis Layanan", value: "Per Kursi & Sewa Mobil" },
-               { label: "Armada Pilihan", value: "Alphard, Avanza" },
+               { label: "Jenis Layanan", value: "Travel per Kursi & Sewa Mobil" },
+               { label: "Armada Pilihan", value: "Alphard, Hiace, Innova, Avanza, Brio, Calya" },
           ],
           contactLabel: "Konsultasi Layanan",
           contactButton: "Chat WhatsApp Admin",

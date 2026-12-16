@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getRoutes } from "@/lib/wordpress/routes";
 import Image from "next/image";
 import {
      BadgeCheck,
@@ -82,9 +83,25 @@ const eyebrowClass =
 const waButtonClass =
      "inline-flex items-center justify-center gap-space-sm rounded-lg bg-whatsapp px-space-md py-space-md font-label-lg text-label-lg text-on-whatsapp shadow-[0_4px_16px_rgba(37,211,102,0.35)] transition-all duration-150 hover:bg-whatsapp-hover";
 
+async function loadRouteCount(): Promise<number> {
+     try {
+          return (await getRoutes()).length;
+     } catch {
+          return 0;
+     }
+}
+
 export default async function TentangKamiPage() {
-     const config = await getSiteConfig();
+     const [config, routeCount] = await Promise.all([
+          getSiteConfig(),
+          loadRouteCount(),
+     ]);
      const whatsapp = config.contact?.whatsapp ?? "";
+     const stats = tentangKamiStats.items.map((item) =>
+          item.icon === "route" && routeCount > 0
+               ? { ...item, value: String(routeCount) }
+               : item,
+     );
      const hero = tentangKamiHero;
      const story = tentangKamiStory;
      const company = tentangKamiCompany;
@@ -200,14 +217,9 @@ export default async function TentangKamiPage() {
                                         {hero.image.tag}
                                    </span>
                                    <div className="absolute inset-x-space-md bottom-space-md space-y-1 text-on-primary">
-                                        <div className="flex items-center gap-1 text-tertiary-fixed">
-                                             {[0, 1, 2, 3, 4].map((i) => (
-                                                  <Star key={i} size={16} fill="currentColor" aria-hidden="true" />
-                                             ))}
-                                             <span className="ml-1 font-label-md text-label-md text-on-primary">
-                                                  {hero.image.rating}
-                                             </span>
-                                        </div>
+                                        <p className="font-label-md text-label-md text-on-primary">
+                                             {hero.image.rating}
+                                        </p>
                                         <p className="font-headline-sm text-headline-sm font-bold">
                                              {hero.image.title}
                                         </p>
@@ -230,7 +242,7 @@ export default async function TentangKamiPage() {
                               </h2>
                          </div>
                          <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2 lg:grid-cols-4">
-                              {tentangKamiStats.items.map((item) => (
+                              {stats.map((item) => (
                                    <div
                                         key={item.label}
                                         className="flex flex-col gap-2 rounded-2xl bg-surface-container-low p-space-lg shadow-sm"
