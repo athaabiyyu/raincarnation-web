@@ -22,6 +22,7 @@ type SewaMobilFaqProps = {
      items?: FaqItem[];
      heading?: string;
      intro?: string;
+     tone?: "base" | "low";
 };
 
 function buildPriceAnswer(prices?: FaqStartingPrices): string {
@@ -110,6 +111,7 @@ export default function SewaMobilFaq({
      items,
      heading = "Pertanyaan Seputar Paket Sewa Mobil",
      intro = "Ringkasan pilihan paket, durasi, tarif, syarat lepas kunci, dan cara memesan.",
+     tone = "low",
 }: SewaMobilFaqProps) {
      const [openIndex, setOpenIndex] = useState<number | null>(0);
      const faqs = items ?? buildFaqs(startingPrices);
@@ -132,7 +134,9 @@ export default function SewaMobilFaq({
      };
 
      return (
-          <section className="w-full bg-surface-container-low py-space-xl">
+          <section
+               className={`w-full ${tone === "base" ? "bg-surface" : "bg-surface-container-low"} py-space-xl`}
+          >
                {/* FAQPage schema yang mencerminkan pertanyaan yang terlihat */}
                <script
                     type="application/ld+json"

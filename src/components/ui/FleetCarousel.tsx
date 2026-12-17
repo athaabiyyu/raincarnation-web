@@ -15,7 +15,8 @@ export default function FleetCarousel({ children }: FleetCarouselProps) {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const count = Children.count(children);
+  const items = Children.toArray(children);
+  const count = items.length;
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -70,7 +71,7 @@ export default function FleetCarousel({ children }: FleetCarouselProps) {
         ref={scrollerRef}
         className="-my-4 flex snap-x snap-mandatory gap-gutter overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {Children.map(children, (child) => (
+        {Children.map(items, (child) => (
           <div className="flex w-[85vw] shrink-0 snap-start sm:w-[320px] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] [&>*]:w-full">
             {child}
           </div>

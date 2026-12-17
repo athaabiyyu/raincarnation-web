@@ -14,6 +14,7 @@ type SewaMobilFleetProps = {
 	whatsapp: string;
 	title?: string;
 	description?: string;
+	showCustomCard?: boolean;
 };
 
 export default function SewaMobilFleet({
@@ -21,6 +22,7 @@ export default function SewaMobilFleet({
 	whatsapp,
 	title,
 	description,
+	showCustomCard = true,
 }: SewaMobilFleetProps) {
 	if (armada.length === 0) return null;
 
@@ -53,31 +55,32 @@ export default function SewaMobilFleet({
 						/>
 					))}
 
-					{/* Custom Card untuk Armada Khusus */}
-					<div className="flex flex-col justify-between rounded-3xl bg-linear-to-br from-primary via-primary to-primary-container p-space-lg text-on-primary shadow-xl ring-1 ring-primary-container/30">
-						<div className="flex flex-col gap-space-xs">
-							<span className="font-label-sm text-label-sm font-bold uppercase tracking-widest opacity-85">
-								{customCard.eyebrow}
-							</span>
-							<h3 className="font-headline-sm text-headline-sm font-extrabold tracking-tight text-on-primary">
-								{customCard.title}
-							</h3>
-							<p className="font-body-sm text-body-sm leading-relaxed opacity-90">
-								{customCard.description}
-							</p>
+					{showCustomCard && (
+						<div className="flex flex-col justify-between rounded-3xl bg-linear-to-br from-primary via-primary to-primary-container p-space-lg text-on-primary shadow-xl ring-1 ring-primary-container/30">
+							<div className="flex flex-col gap-space-xs">
+								<span className="font-label-sm text-label-sm font-bold uppercase tracking-widest opacity-85">
+									{customCard.eyebrow}
+								</span>
+								<h3 className="font-headline-sm text-headline-sm font-extrabold tracking-tight text-on-primary">
+									{customCard.title}
+								</h3>
+								<p className="font-body-sm text-body-sm leading-relaxed opacity-90">
+									{customCard.description}
+								</p>
+							</div>
+							{whatsapp && (
+								<a
+									href={buildWhatsAppUrl(whatsapp, customCard.message)}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="mt-space-md inline-flex w-full items-center justify-center gap-2 rounded-xl bg-surface-container-lowest px-space-md py-3 font-label-md text-label-md font-bold text-primary shadow-lg transition-all hover:bg-surface-container-high"
+								>
+									<MessageCircle size={18} aria-hidden="true" />
+									{customCard.buttonLabel}
+								</a>
+							)}
 						</div>
-						{whatsapp && (
-							<a
-								href={buildWhatsAppUrl(whatsapp, customCard.message)}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="mt-space-md inline-flex w-full items-center justify-center gap-2 rounded-xl bg-surface-container-lowest px-space-md py-3 font-label-md text-label-md font-bold text-primary shadow-lg transition-all hover:bg-surface-container-high"
-							>
-								<MessageCircle size={18} aria-hidden="true" />
-								{customCard.buttonLabel}
-							</a>
-						)}
-					</div>
+					)}
 				</FleetCarousel>
 
 				{/* Banner Unit Lain */}

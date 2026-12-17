@@ -20,7 +20,7 @@ import type { Armada } from "@/types/armada";
 
 const title = "Sewa Mobil Malang & Batu, Lepas Kunci & Sopir | Raincarnation";
 const description =
-	"Sewa mobil Malang & Batu lepas kunci atau dengan sopir, unit matic tersedia. Diantar ke alamat atau ambil di kantor Batu. Admin 24 jam via WhatsApp.";
+	"Sewa mobil di Malang dan Batu dengan sopir atau lepas kunci. Tersedia paket harian serta sewa lepas kunci bulanan dan tahunan. Tanya tarif dan pengantaran via WhatsApp.";
 
 export const metadata: Metadata = {
 	title,
@@ -75,6 +75,9 @@ function buildFaqs(armada: Armada[]): FaqItem[] {
 	const bulanan = price(
 		armada.map((item) => item.acf?.harga_lepas_kunci_bulanan),
 	);
+	const tahunan = price(
+		armada.map((item) => item.acf?.harga_lepas_kunci_tahunan),
+	);
 	const allIn = price(armada.map((item) => item.acf?.harga_all_in));
 	const nonAllIn = price(armada.map((item) => item.acf?.harga_non_all_in));
 
@@ -85,8 +88,11 @@ function buildFaqs(armada: Armada[]): FaqItem[] {
 	dayParts.push("Harga tergantung unit. Tanyakan tarif terbaru ke admin lewat WhatsApp.");
 
 	const monthAnswer = bulanan
-		? `Lepas Kunci bulanan mulai ${bulanan}, tergantung unit. Tanyakan ke admin lewat WhatsApp untuk tarif unit yang Anda inginkan.`
+		? `Lepas Kunci bulanan mulai ${bulanan} per bulan, tergantung unit. Tanyakan ke admin lewat WhatsApp untuk tarif unit yang Anda inginkan.`
 		: "Lepas Kunci tersedia bulanan, tergantung unit. Tanyakan tarifnya ke admin lewat WhatsApp.";
+	const yearAnswer = tahunan
+		? `Lepas Kunci tahunan mulai ${tahunan} per tahun, tergantung unit. Tanyakan ke admin lewat WhatsApp untuk tarif unit yang Anda inginkan.`
+		: "Lepas Kunci tahunan tersedia, dengan tarif yang bergantung pada unit. Tanyakan tarif dan ketentuannya ke admin lewat WhatsApp.";
 
 	const avanzaLines = armada
 		.filter((item) =>
@@ -117,8 +123,12 @@ function buildFaqs(armada: Armada[]): FaqItem[] {
 			answer: dayParts.join(" "),
 		},
 		{
-			question: "Harga sewa mobil 1 bulan berapa?",
+			question: "Harga sewa mobil bulanan di Malang dan Batu berapa?",
 			answer: monthAnswer,
+		},
+		{
+			question: "Apakah tersedia sewa mobil tahunan di Malang dan Batu?",
+			answer: yearAnswer,
 		},
 		{
 			question: "Rental Avanza 1 hari berapa?",
@@ -174,7 +184,7 @@ const serviceBlocks: CityInfoBlock[] = [
 		items: [
 			{
 				title: "Lepas Kunci (Tanpa Sopir)",
-				text: "Sewa mobil tanpa sopir, dikemudikan sendiri. Per 12 jam, bulanan, atau tahunan. Sudah termasuk unit dan biaya cuci, tidak termasuk ongkos pengantaran.",
+				text: "Mobil dikemudikan sendiri. Tersedia per 12 jam, bulanan, atau tahunan. Harga bergantung pada unit dan durasi. Sudah termasuk unit dan biaya cuci, tidak termasuk ongkos pengantaran.",
 			},
 			{
 				title: "All In (Dengan Sopir)",
@@ -198,10 +208,10 @@ const serviceBlocks: CityInfoBlock[] = [
 const detailBlocks: CityInfoBlock[] = [
 	{
 		icon: "map",
-		heading: "Diantar ke Alamat atau Ambil di Kantor Batu",
+		heading: "Pengantaran Malang & Batu atau Ambil Unit di Batu",
 		paragraphs: [
-			"Unit bisa diantar ke alamat pelanggan di area layanan, atau diambil langsung di kantor kami di Jl. Torongrejo, Kota Batu. Biaya antar dikonfirmasi admin lewat WhatsApp.",
-			"Kantor berada di Kota Batu dan melayani area Malang.",
+			"Unit dapat diantar ke lokasi di area layanan Malang dan Batu, atau diambil di garasi kami di kawasan Torongrejo, Kota Batu. Jangkauan dan biaya pengantaran bergantung pada titik serah-terima. Konfirmasikan detailnya kepada admin sebelum memesan.",
+			"Garasi kami berada di Kota Batu dan melayani area Malang.",
 		],
 	},
 	{
@@ -261,11 +271,6 @@ export default async function SewaMobilMalangPage() {
 		loadArmada(),
 	]);
 	const whatsapp = config.contact?.whatsapp ?? "";
-	const telephone = whatsapp
-		? whatsapp.startsWith("+")
-			? whatsapp
-			: `+${whatsapp}`
-		: undefined;
 
 	const serviceLd = {
 		"@context": "https://schema.org",
@@ -287,55 +292,7 @@ export default async function SewaMobilMalangPage() {
 			})),
 		},
 		provider: {
-			"@type": "AutoRental",
 			"@id": `${siteConfig.url}/#business`,
-			name: siteConfig.name,
-			image: `${siteConfig.url}/images/og-sewa-mobil.jpg`,
-			telephone,
-			address: {
-				"@type": "PostalAddress",
-				streetAddress: "Jl. Torongrejo, Torongrejo, Kec. Junrejo",
-				addressLocality: "Kota Batu",
-				addressRegion: "Jawa Timur",
-				postalCode: "65325",
-				addressCountry: "ID",
-			},
-			location: [
-				{
-					"@type": "Place",
-					name: "Garasi Surabaya",
-					address: {
-						"@type": "PostalAddress",
-						streetAddress:
-							"Jl. Baruk Barat VIII No.A-103, Kedung Baruk, Kec. Rungkut",
-						addressLocality: "Kota Surabaya",
-						addressRegion: "Jawa Timur",
-						postalCode: "60298",
-						addressCountry: "ID",
-					},
-				},
-			],
-			openingHoursSpecification: [
-				{
-					"@type": "OpeningHoursSpecification",
-					dayOfWeek: [
-						"Monday",
-						"Tuesday",
-						"Wednesday",
-						"Thursday",
-						"Friday",
-						"Saturday",
-						"Sunday",
-					],
-					opens: "05:00",
-					closes: "22:00",
-				},
-			],
-			sameAs: [
-				"https://www.instagram.com/raincar_nation.indonesia",
-				"https://www.tiktok.com/@raincar.nation_indonesia",
-				"https://www.threads.com/@raincarnation.indonesia",
-			],
 		},
 	};
 
@@ -404,10 +361,10 @@ export default async function SewaMobilMalangPage() {
 			</nav>
 
 			<SewaMobilCityHero
-				badge="RENTAL MOBIL TERPERCAYA DI JAWA TIMUR"
+				badge="MELAYANI MALANG & BATU"
 				titleStart="Sewa Mobil Malang & Batu"
 				titleHighlight="Lepas Kunci atau dengan Sopir"
-				intro="Raincarnation melayani sewa mobil murah di Malang dan Batu, dengan sopir atau lepas kunci. Harga dan rincian tiap paket tertulis jelas. Kantor dan garasi kami ada di Kota Batu dan melayani pengantaran area Malang."
+				intro="Raincarnation menyediakan sewa mobil di Malang dan Batu, dengan sopir maupun lepas kunci. Tersedia paket harian serta sewa lepas kunci bulanan dan tahunan. Garasi kami berada di Kota Batu dan melayani pengantaran di area Malang. Tanyakan ketersediaan unit, tarif, dan titik pengantaran kepada admin melalui WhatsApp."
 				whatsapp={whatsapp}
 				whatsappMessage="Halo Admin Raincarnation, saya ingin tanya sewa mobil di Malang dan Batu."
 				fleetAnchorId="#pilihan-armada"
@@ -421,10 +378,11 @@ export default async function SewaMobilMalangPage() {
 
 			<SewaMobilCityInfo blocks={serviceBlocks} tone="low" />
 			<SewaMobilFleet
-				armada={sortByLowestPrice(armada)}
+				armada={sortByLowestPrice(armada).slice(0, 3)}
 				whatsapp={whatsapp}
 				title="Pilihan Unit Sewa Mobil Malang & Batu"
 				description="Pilih unit sesuai jumlah penumpang dan bagasi, untuk lepas kunci maupun dengan sopir. Tanyakan ketersediaan dan tarifnya lewat WhatsApp."
+				showCustomCard={false}
 			/>
 			<SewaMobilCityInfo blocks={detailBlocks} tone="low" />
 
@@ -432,6 +390,7 @@ export default async function SewaMobilMalangPage() {
 				items={buildFaqs(armada)}
 				heading="Pertanyaan Seputar Sewa Mobil Malang & Batu"
 				intro="Jawaban singkat seputar harga, syarat, dan pengantaran sewa mobil di Malang dan Batu."
+				tone="base"
 			/>
 		</main>
 	);
