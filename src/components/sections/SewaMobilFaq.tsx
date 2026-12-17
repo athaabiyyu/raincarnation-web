@@ -65,57 +65,42 @@ function buildPriceAnswer(prices?: FaqStartingPrices): string {
 function buildFaqs(prices?: FaqStartingPrices): FaqItem[] {
      return [
           {
-               question: "Apa saja yang sudah termasuk dalam tarif sewa mobil?",
-               answer:
-                    "Rincian berbeda tiap layanan. Sewa Mobil All In sudah termasuk unit, BBM, driver, makan driver, tol, dan parkir. Sewa Mobil Non All In sudah termasuk unit, BBM, dan driver. Carter Drop Off 1 Arah sudah termasuk unit, BBM, dan driver. Lepas Kunci sudah termasuk unit dan biaya cuci, belum termasuk ongkos pengantaran.",
-          },
-          {
                question: "Apa bedanya sewa mobil All In dan Non All In?",
                answer:
-                    "Keduanya sewa mobil dengan sopir per hari dan sudah termasuk unit, BBM, dan driver. Bedanya, All In juga sudah termasuk makan driver, tol, dan parkir, sedangkan Non All In hanya unit, BBM, dan driver. Pilih sesuai kebutuhan perjalanan Anda, atau tanyakan ke admin lewat WhatsApp.",
+                    "Keduanya menggunakan sopir dan dihitung per hari. All In mencakup unit, BBM, sopir, makan sopir, tol, dan parkir. Non All In mencakup unit, BBM, dan sopir. Makan sopir, tol, dan parkir tidak termasuk dalam paket Non All In.",
           },
           {
-               question: "Apa maksud lepas kunci sewa mobil?",
+               question: "Apa itu Carter Drop Off 1 Arah?",
                answer:
-                    "Lepas Kunci adalah sewa mobil tanpa sopir, dikemudikan sendiri. Penyewa membawa KTP dan SIM A yang masih berlaku. Durasi sewa 12 jam, bulanan, atau tahunan. Harga sudah termasuk unit dan biaya cuci, belum termasuk ongkos pengantaran. Layanan ini tersedia di Malang dan Batu; rute luar kota tarifnya ditanyakan ke admin.",
+                    "Carter Drop Off adalah mobil dengan sopir untuk mengantar satu rombongan dari titik jemput ke tujuan dalam satu arah. Tarif dihitung per rute, lalu titik jemput dan jam berangkat dikonfirmasi bersama admin.",
           },
           {
-               question: "Apa syarat sewa mobil lepas kunci?",
+               question: "Berapa durasi tiap paket sewa mobil?",
                answer:
-                    "Penyewa pribadi menyerahkan KTP, SIM A yang masih berlaku, Kartu Keluarga, dan bukti alamat domisili, lalu mengikuti verifikasi identitas. Uang sewa dibayar di muka dan ada deposit sebagai jaminan, besarnya mengikuti unit dan durasi sewa. Penyewa perusahaan memiliki ketentuan dokumen tersendiri. Layanan lepas kunci tersedia di Malang dan Batu.",
-               link: {
-                    label: "Baca syarat lengkap sewa mobil lepas kunci",
-                    href: "/syarat-sewa-mobil-lepas-kunci",
-               },
-          },
-          {
-               question: "Apa bedanya sewa mobil dengan sopir dan lepas kunci?",
-               answer:
-                    "Dengan sopir, mobil dikemudikan driver kami: pilihannya Carter Drop Off, All In, dan Non All In. Lepas kunci tanpa sopir, penyewa mengemudi sendiri dengan KTP dan SIM A yang masih berlaku, dan layanannya hanya untuk Malang dan Batu. Tarif dengan sopir sudah termasuk driver, sedangkan lepas kunci tidak.",
-          },
-          {
-               question: "Apa bedanya carter dan rental mobil?",
-               answer:
-                    "Carter biasanya berarti mobil dipakai khusus untuk satu rombongan, dengan rute atau tujuan yang disepakati, sedangkan rental umumnya sewa unit per durasi. Di Raincarnation, Carter Drop Off 1 Arah dihitung per rute, sementara All In, Non All In, dan Lepas Kunci dihitung per durasi sewa. Tanyakan ke admin untuk pilihan yang paling cocok.",
-          },
-          {
-               question: "Bagaimana sistem Carter Drop Off 1 Arah?",
-               answer:
-                    "Carter Drop Off 1 Arah adalah sewa mobil dengan sopir untuk antar satu arah dari titik jemput ke tujuan di Malang, Batu, atau Surabaya, dengan harga per rute. Titik jemput dan jam berangkat diatur bersama admin.",
-          },
-          {
-               question: "Berapa lama durasi sewa mobil: 12 jam atau sehari?",
-               answer:
-                    "Lepas Kunci tersedia per 12 jam, bulanan, atau tahunan. Sewa Mobil All In dan Non All In per hari (1 hari). Carter Drop Off dihitung per rute, tanpa durasi. Butuh durasi lain? Konsultasikan dengan admin lewat WhatsApp.",
+                    "Lepas Kunci tersedia per 12 jam, bulanan, atau tahunan. All In dan Non All In dihitung per hari. Carter Drop Off dihitung per rute.",
           },
           {
                question: "Berapa harga sewa mobil dengan sopir dan tanpa sopir?",
                answer: buildPriceAnswer(prices),
           },
           {
-               question: "Area mana saja yang dilayani untuk sewa mobil?",
+               question: "Kapan layanan sewa mobil beroperasi?",
                answer:
-                    "Carter Drop Off, All In, dan Non All In melayani rute standar Malang, Batu, dan Surabaya. Khusus All In dan Non All In, tujuan di kota lain, misalnya Pasuruan atau Probolinggo, bisa lewat custom rute, dan tarifnya ditanyakan ke admin. Lepas Kunci melayani rute dalam kota (Malang, Batu), sedangkan rute luar kota tarifnya ditanyakan ke admin.",
+                    "Layanan sewa mobil beroperasi pukul 05.00 sampai 22.00 setiap hari. Admin WhatsApp dapat dihubungi 24 jam untuk pertanyaan dan konfirmasi pemesanan.",
+          },
+          {
+               question: "Di mana layanan Lepas Kunci tersedia dan apa syaratnya?",
+               answer:
+                    "Lepas Kunci tersedia di Malang dan Batu. Penyewa perlu menyiapkan dokumen identitas, mengikuti verifikasi, membayar sewa di muka, dan menyediakan deposit sesuai ketentuan. Persyaratan dapat berbeda untuk penyewa pribadi dan perusahaan.",
+               link: {
+                    label: "Baca syarat lengkap sewa mobil lepas kunci",
+                    href: "/syarat-sewa-mobil-lepas-kunci",
+               },
+          },
+          {
+               question: "Bagaimana cara memesan sewa mobil?",
+               answer:
+                    "Pilih jenis layanan dan armada, lalu isi rute serta jadwal pada formulir. Kirim permintaan melalui WhatsApp agar admin dapat mengonfirmasi ketersediaan dan tarif akhir.",
           },
      ];
 }
@@ -123,8 +108,8 @@ function buildFaqs(prices?: FaqStartingPrices): FaqItem[] {
 export default function SewaMobilFaq({
      startingPrices,
      items,
-     heading = "Pertanyaan Seputar Sewa Mobil Lepas Kunci & Dengan Sopir",
-     intro = "Punya pertanyaan seputar sewa mobil, paket lepas kunci, atau carter drop? Cek jawaban lengkapnya di bawah ini.",
+     heading = "Pertanyaan Seputar Paket Sewa Mobil",
+     intro = "Ringkasan pilihan paket, durasi, tarif, syarat lepas kunci, dan cara memesan.",
 }: SewaMobilFaqProps) {
      const [openIndex, setOpenIndex] = useState<number | null>(0);
      const faqs = items ?? buildFaqs(startingPrices);
@@ -147,8 +132,8 @@ export default function SewaMobilFaq({
      };
 
      return (
-          <section className="w-full bg-surface py-space-xl">
-               {/* Schema FAQPage untuk Google Rich Results */}
+          <section className="w-full bg-surface-container-low py-space-xl">
+               {/* FAQPage schema yang mencerminkan pertanyaan yang terlihat */}
                <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

@@ -2,7 +2,7 @@ export const sewaMobilHero = {
      tagline: "Satu Armada Khusus Rombongan Anda",
      highlightChip: "Tanpa Penumpang Campuran",
      description:
-          "Raincarnation menyediakan beberapa pilihan paket sewa mobil untuk Anda di titik sewa Malang, Batu, dan Surabaya. Admin bisa dihubungi 24 jam lewat WhatsApp.",
+          "Pilih sewa mobil dengan sopir di Malang, Batu, dan Surabaya, atau lepas kunci di Malang dan Batu. Isi formulir di bawah untuk memilih layanan, armada, rute, dan jadwal. Admin WhatsApp akan mengonfirmasi ketersediaan dan tarif.",
      stats: [
           { value: "4 Paket", label: "Carter Drop Off, All In, Non All In, Lepas Kunci" },
           { value: "Admin 24 Jam", label: "Pesan via WhatsApp" },
@@ -28,7 +28,7 @@ export const sewaMobilPackages = {
      eyebrow: "Kategori Fleksibel",
      title: "Pilihan Paket Sewa Mobil Kami",
      description:
-          "Titik sewa kami ada di Malang, Batu, dan Surabaya, dengan rute yang bisa disesuaikan."
+          "Layanan dengan sopir tersedia di Malang, Batu, dan Surabaya. Lepas kunci tersedia di Malang dan Batu. Tarif mulai bergantung pada unit dan rute."
 };
 
 export const sewaMobilFleet = {
@@ -52,7 +52,7 @@ export const sewaMobilFleet = {
      },
 };
 
-export type SewaMobilPillarIcon = "clock" | "route" | "lock" | "smile";
+export type SewaMobilPillarIcon = "clock" | "route" | "lock";
 
 export const sewaMobilPillars = {
      eyebrow: "Keunggulan Layanan",
@@ -77,12 +77,6 @@ export const sewaMobilPillars = {
                title: "Privasi Terjaga",
                description:
                     "Satu mobil khusus rombongan Anda tanpa penumpang lain. Bebas ngobrol, beristirahat, memutar musik, atau meeting santai.",
-          },
-          {
-               icon: "smile" as SewaMobilPillarIcon,
-               title: "Dengan Sopir atau Lepas Kunci",
-               description:
-                    "Butuh sopir? Pilih Carter Drop Off, All In, atau Non All In. Ingin menyetir sendiri? Pilih Lepas Kunci dengan KTP dan SIM A yang masih berlaku.",
           },
      ],
 };

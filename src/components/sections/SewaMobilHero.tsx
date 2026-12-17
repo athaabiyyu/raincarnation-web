@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import SewaMobilForm, {
      type FleetOption,
 } from "@/components/sections/SewaMobilForm";
@@ -17,12 +17,33 @@ export default function SewaMobilHero({
      whatsapp,
      routes = [],
      fleet = [],
-     badge = "RENTAL MOBIL TERPERCAYA DI JAWA TIMUR",
+     badge = "SEWA MOBIL DI MALANG, BATU & SURABAYA",
 }: SewaMobilHeroProps) {
      const content = sewaMobilHero;
 
      return (
           <section className="relative w-full overflow-hidden border-b border-surface-container-high/30 bg-linear-to-b from-surface-container-high/50 via-surface to-surface pb-space-xl pt-space-md">
+               <div className="mx-auto max-w-6xl px-gutter">
+                    <nav aria-label="Breadcrumb">
+                         <ol className="inline-flex items-center gap-1.5 rounded-full border border-surface-container-high/70 bg-surface-container-lowest/80 px-3 py-1.5 text-xs text-on-surface-variant shadow-sm sm:text-sm">
+                              <li className="shrink-0">
+                                   <Link
+                                        href="/"
+                                        className="transition-colors hover:text-primary hover:underline hover:underline-offset-4"
+                                   >
+                                        Beranda
+                                   </Link>
+                              </li>
+                              <li aria-hidden="true" className="shrink-0 text-on-surface-variant/70">
+                                   <ChevronRight className="h-3.5 w-3.5" />
+                              </li>
+                              <li aria-current="page" className="font-semibold text-on-surface">
+                                   Sewa Mobil
+                              </li>
+                         </ol>
+                    </nav>
+               </div>
+
                <div className="mx-auto flex max-w-6xl flex-col items-start sm:items-center gap-space-lg px-gutter pt-space-md text-left sm:text-center">
                     {/* Header Content (Eyebrow, Title & Description) */}
                     <div className="flex max-w-4xl flex-col items-start sm:items-center gap-space-md w-full">

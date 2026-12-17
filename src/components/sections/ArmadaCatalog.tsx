@@ -20,6 +20,7 @@ type ArmadaCatalogProps = {
      variant?: "grid" | "home";
      /** Tautan tombol "Lihat Semua Unit" (hanya varian home) */
      seeAllHref?: string;
+     tone?: "base" | "muted";
 };
 
 export default function ArmadaCatalog({
@@ -27,6 +28,7 @@ export default function ArmadaCatalog({
      whatsapp,
      variant = "grid",
      seeAllHref,
+     tone,
 }: ArmadaCatalogProps) {
      if (armada.length === 0) return null;
 
@@ -44,12 +46,19 @@ export default function ArmadaCatalog({
 
      const items = isHome ? candidates.slice(0, MAX_HOME) : candidates;
      const heading = isHome ? armadaCatalog.title : armadaCatalog.pageTitle;
+     const background =
+          tone === "base"
+               ? "bg-surface"
+               : tone === "muted"
+                    ? "bg-surface-container-low"
+                    : isHome
+                         ? "bg-surface"
+                         : "bg-surface-container-low";
 
      return (
           <section
                id={armadaCatalog.id}
-               className={`w-full scroll-mt-32 py-space-xl ${isHome ? "bg-surface" : "bg-surface-container-low"
-                    }`}
+               className={`w-full scroll-mt-32 py-space-xl ${background}`}
           >
                <div className="mx-auto flex max-w-6xl flex-col gap-space-lg px-gutter">
                     {/* Section Header */}

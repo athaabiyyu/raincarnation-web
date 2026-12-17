@@ -95,7 +95,7 @@ export default function SewaMobilPackages({
           }`;
 
      return (
-          <section className="w-full bg-surface-container-low py-space-xl">
+          <section className="w-full bg-surface py-space-xl">
                <div className="mx-auto flex max-w-6xl flex-col gap-space-lg px-gutter">
                     {/* Header Section */}
                     <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-space-sm text-center">
@@ -106,21 +106,25 @@ export default function SewaMobilPackages({
                               Pilihan Paket Sewa Mobil
                          </h2>
                          <p className="w-full max-w-4xl font-body-md text-body-md leading-relaxed text-on-surface-variant pt-1 text-center">
-                              Titik sewa kami ada di{" "}
+                              Layanan dengan sopir tersedia di Malang, Batu, dan
+                              Surabaya. Layanan lepas kunci tersedia di Malang dan
+                              Batu. Lihat detail layanan{" "}
                               <Link
                                    href="/sewa-mobil-malang"
                                    className="font-bold text-primary transition-colors hover:text-primary-container"
                               >
-                                   Malang - Batu
+                                   Malang &amp; Batu
                               </Link>{" "}
-                              dan{" "}
+                              atau{" "}
                               <Link
                                    href="/sewa-mobil-surabaya"
                                    className="font-bold text-primary transition-colors hover:text-primary-container"
                               >
                                    Surabaya
                               </Link>
-                              , dengan rute yang bisa disesuaikan.
+                              . Tarif mulai yang tertera pada kartu bergantung pada
+                              unit dan rute. Hubungi admin untuk memastikan tarif
+                              akhir.
                          </p>
                     </div>
 

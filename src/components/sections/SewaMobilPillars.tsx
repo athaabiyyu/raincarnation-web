@@ -1,4 +1,4 @@
-import { Clock, Lock, Route, Smile } from "lucide-react";
+import { Clock, Lock, Route } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { sewaMobilPillars } from "@/constants/sewa-mobil";
 import type { SewaMobilPillarIcon } from "@/constants/sewa-mobil";
@@ -7,16 +7,15 @@ const ICONS: Record<SewaMobilPillarIcon, LucideIcon> = {
      clock: Clock,
      route: Route,
      lock: Lock,
-     smile: Smile,
 };
 
 export default function SewaMobilPillars() {
-     // Memisahkan item "Rute Sesuai Rencana" dari 3 item lainnya agar posisinya bisa diatur persis di baris kedua
+     // Memisahkan item "Rute Sesuai Rencana" agar ditampilkan di baris tersendiri
      const ruteItem = sewaMobilPillars.items.find((item) => item.icon === "route");
      const topItems = sewaMobilPillars.items.filter((item) => item.icon !== "route");
 
      return (
-          <section className="w-full bg-surface-container-low py-space-xl">
+          <section className="w-full bg-surface py-space-xl">
                <div className="mx-auto flex max-w-6xl flex-col gap-space-lg px-gutter">
                     {/* Header Section: Align Center & Spacing Disamakan */}
                     <div className="mx-auto flex max-w-3xl flex-col items-center text-center space-y-2">
@@ -33,8 +32,8 @@ export default function SewaMobilPillars() {
 
                     {/* Container Kartu */}
                     <div className="flex flex-col gap-gutter pt-space-xs">
-                         {/* Baris 1: 3 Kartu di Desktop, 1 Kolom di Mobile */}
-                         <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3">
+                         {/* Baris 1: 2 Kartu di Desktop, 1 Kolom di Mobile */}
+                         <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-2">
                               {topItems.map((item) => {
                                    const Icon = ICONS[item.icon];
                                    return (
