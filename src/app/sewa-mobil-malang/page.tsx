@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle, Clock, Key, UserCheck, ChevronRight } from "lucide-react";
+import {
+	CheckCircle,
+	Clock,
+	Key,
+	UserCheck,
+	ChevronRight,
+	MessageSquareText,
+} from "lucide-react";
 import SewaMobilCityHero, {
 	type FeatureItem,
 } from "@/components/sections/SewaMobilCityHero";
@@ -13,14 +20,13 @@ import { siteConfig } from "@/config/site";
 import { sewaMobilPackageConfig } from "@/constants/sewa-mobil";
 import { getSiteConfig } from "@/lib/wordpress/config";
 import { getArmadaList } from "@/lib/wordpress/armada";
-import { capitalizeFirst } from "@/utils/capitalize-first";
-import { decodeHtml } from "@/utils/decode-html";
+import { buildWhatsAppUrl } from "@/utils/whatsapp";
 import { lowestPrice, formatRupiah } from "@/utils/price";
 import type { Armada } from "@/types/armada";
 
-const title = "Sewa Mobil Malang & Batu, Lepas Kunci & Sopir | Raincarnation";
+const title = "Rental Mobil Malang | Informasi Layanan & Pemesanan | Raincarnation";
 const description =
-	"Sewa mobil di Malang dan Batu dengan sopir atau lepas kunci. Tersedia paket harian serta sewa lepas kunci bulanan dan tahunan. Tanya tarif dan pengantaran via WhatsApp.";
+	"Cek informasi layanan rental mobil di Malang dan Batu dari Raincarnation. Tanyakan pilihan unit, rute, tarif, dan ketersediaan kepada admin.";
 
 export const metadata: Metadata = {
 	title,
@@ -87,35 +93,17 @@ function buildFaqs(armada: Armada[]): FaqItem[] {
 	if (nonAllIn) dayParts.push(`Non All In per hari mulai ${nonAllIn}.`);
 	dayParts.push("Harga tergantung unit. Tanyakan tarif terbaru ke admin lewat WhatsApp.");
 
-	const monthAnswer = bulanan
-		? `Lepas Kunci bulanan mulai ${bulanan} per bulan, tergantung unit. Tanyakan ke admin lewat WhatsApp untuk tarif unit yang Anda inginkan.`
-		: "Lepas Kunci tersedia bulanan, tergantung unit. Tanyakan tarifnya ke admin lewat WhatsApp.";
-	const yearAnswer = tahunan
-		? `Lepas Kunci tahunan mulai ${tahunan} per tahun, tergantung unit. Tanyakan ke admin lewat WhatsApp untuk tarif unit yang Anda inginkan.`
-		: "Lepas Kunci tahunan tersedia, dengan tarif yang bergantung pada unit. Tanyakan tarif dan ketentuannya ke admin lewat WhatsApp.";
-
-	const avanzaLines = armada
-		.filter((item) =>
-			decodeHtml(item.title).toLowerCase().includes("avanza"),
-		)
-		.map((item) => {
-			const parts: string[] = [];
-			const lk = price([item.acf?.harga]);
-			const ai = price([item.acf?.harga_all_in]);
-			const nai = price([item.acf?.harga_non_all_in]);
-			if (lk) parts.push(`Lepas Kunci per 12 jam ${lk}`);
-			if (ai) parts.push(`All In per hari ${ai}`);
-			if (nai) parts.push(`Non All In per hari ${nai}`);
-			return parts.length > 0
-				? `${capitalizeFirst(decodeHtml(item.title))}: ${parts.join(", ")}.`
-				: "";
-		})
-		.filter(Boolean);
-
-	const avanzaAnswer =
-		avanzaLines.length > 0
-			? `${avanzaLines.join(" ")} Tanyakan ketersediaan unit ke admin lewat WhatsApp.`
-			: "Harga Avanza tergantung layanan: Lepas Kunci per 12 jam, All In dan Non All In per hari. Tanyakan tarifnya ke admin lewat WhatsApp.";
+	const longTermParts: string[] = [];
+	longTermParts.push(
+		bulanan
+			? `bulanan mulai ${bulanan} per bulan`
+			: "tersedia bulanan dengan tarif sesuai unit",
+	);
+	longTermParts.push(
+		tahunan
+			? `tahunan mulai ${tahunan} per tahun`
+			: "tersedia tahunan dengan tarif sesuai unit",
+	);
 
 	return [
 		{
@@ -123,55 +111,55 @@ function buildFaqs(armada: Armada[]): FaqItem[] {
 			answer: dayParts.join(" "),
 		},
 		{
-			question: "Harga sewa mobil bulanan di Malang dan Batu berapa?",
-			answer: monthAnswer,
+			question: "Berapa tarif sewa Lepas Kunci bulanan dan tahunan?",
+			answer: `Lepas Kunci ${longTermParts.join(" dan ")}. Tarif bergantung pada unit; tanyakan harga serta ketentuannya kepada admin lewat WhatsApp.`,
 		},
 		{
-			question: "Apakah tersedia sewa mobil tahunan di Malang dan Batu?",
-			answer: yearAnswer,
-		},
-		{
-			question: "Rental Avanza 1 hari berapa?",
-			answer: avanzaAnswer,
-		},
-		{
-			question: "Apa syarat sewa mobil lepas kunci?",
-			answer: "Dokumen utama: KTP dan SIM A yang masih berlaku. Ada syarat tambahan dan deposit. Syarat lengkapnya ada di halaman Syarat Sewa Mobil Lepas Kunci.",
-		},
-		{
-			question: "Apakah mobil bisa diantar ke alamat?",
+			question: "Apa perbedaan paket All In dan Non All In?",
 			answer:
-				"Bisa. Unit dapat diantar ke alamat Anda di area layanan, atau diambil di kantor kami di Jl. Torongrejo, Kota Batu. Biaya antar dikonfirmasi admin lewat WhatsApp.",
+				"All In per hari mencakup unit, BBM, sopir, makan sopir, tol, dan parkir. Non All In per hari mencakup unit, BBM, dan sopir; makan sopir, tol, dan parkir tidak termasuk.",
 		},
 		{
-			question: "Apakah ada sewa mobil dengan sopir di Malang dan Batu?",
+			question: "Apa syarat Lepas Kunci dan bagaimana ketentuan deposit?",
 			answer:
-				"Ada. Pilihannya All In dan Non All In, dengan harga per hari. All In sudah termasuk unit, BBM, sopir, makan sopir, tol, dan parkir. Non All In termasuk unit, BBM, dan sopir, sedangkan tol dan parkir tidak termasuk. Rute bebas lewat pilihan rute custom.",
+				"Siapkan KTP dan SIM A yang masih berlaku. Deposit ditentukan berdasarkan jenis kendaraan, durasi sewa, hasil verifikasi, wilayah penggunaan, dan risiko operasional. Deposit dikembalikan setelah kendaraan diperiksa dan kewajiban penyewa diselesaikan; potongan disertai rincian dan bukti pendukung.",
+			link: {
+				label: "Baca ketentuan uang muka dan deposit",
+				href: "/syarat-sewa-mobil-lepas-kunci#uang-muka-deposit",
+			},
 		},
 		{
-			question: "Apakah ada sewa mobil lepas kunci (tanpa sopir) di Malang dan Batu?",
+			question: "Bagaimana ketentuan DP dan pembayaran?",
 			answer:
-				"Ada. Mobil dikemudikan sendiri, dengan durasi per 12 jam, bulanan, atau tahunan. Sudah termasuk unit dan biaya cuci, tidak termasuk ongkos pengantaran. Pembayaran di muka. Untuk durasi lain, tanyakan ke admin.",
+				"Untuk sewa bulanan, pembayaran periode pertama dilakukan sebelum kendaraan diserahkan. Sewa tahunan mengikuti termin dalam kontrak. Reservasi sah setelah pembayaran diterima dan dikonfirmasi Raincarnation. Tanyakan metode pembayaran serta ketentuan untuk durasi lain kepada admin.",
+			link: {
+				label: "Lihat ketentuan uang muka",
+				href: "/syarat-sewa-mobil-lepas-kunci#uang-muka-deposit",
+			},
 		},
 		{
-			question: "Apakah sewa mobil lepas kunci pakai deposit?",
+			question: "Bagaimana ketentuan pembatalan sewa?",
 			answer:
-				"Ya, ada deposit atau jaminan. Besarannya ditentukan oleh jenis kendaraan, durasi sewa, hasil verifikasi penyewa, wilayah penggunaan, dan risiko operasional. Deposit dikembalikan setelah kendaraan diperiksa. Jika ada potongan, kami memberikan rincian dan bukti pendukung.",
+				"Pembatalan disampaikan secara tertulis. DP dan biaya pembatalan mengikuti kebijakan yang diinformasikan sebelum transaksi; untuk sewa bulanan dan tahunan, ketentuannya mengacu pada klausul pengakhiran kontrak.",
+			link: {
+				label: "Baca ketentuan pembatalan",
+				href: "/syarat-sewa-mobil-lepas-kunci#keterlambatan-pembatalan",
+			},
 		},
 		{
-			question: "Apakah ada unit matic?",
+			question: "Apakah unit bisa diantar di Malang dan Batu?",
 			answer:
-				"Ada. Unit matic dan mobil listrik tersedia di Malang dan Batu. Pilihan unitnya bisa dilihat di bagian Pilihan Unit di halaman ini, dan ketersediaan dikonfirmasi admin lewat WhatsApp.",
+				"Unit dapat diantar di area layanan Malang dan Batu atau diambil di garasi Raincarnation di Torongrejo, Kota Batu. Titik serah-terima dan biaya pengantaran dikonfirmasi admin sesuai lokasi.",
 		},
 		{
-			question: "Apakah sewa mobil di Malang bisa dipesan 24 jam?",
+			question: "Apakah tersedia mobil matic dan mobil listrik?",
 			answer:
-				"Bisa. Admin kami melayani chat WhatsApp 24 jam. Layanan sewa mobilnya berjalan pukul 05.00 sampai 22.00.",
+				"Unit matic dan mobil listrik tersedia. Tanyakan pilihan unit dan ketersediaannya kepada admin lewat WhatsApp.",
 		},
 		{
-			question: "Bagaimana cara memesan sewa mobil di Malang dan Batu?",
+			question: "Kapan layanan sewa mobil dan admin WhatsApp tersedia?",
 			answer:
-				"Klik tombol WhatsApp, sebutkan tanggal, lokasi antar atau ambil di kantor Batu, jenis layanan (lepas kunci atau dengan sopir), dan unit yang dibutuhkan. Admin akan mengonfirmasi ketersediaan dan total biaya.",
+				"Layanan sewa mobil beroperasi pukul 05.00 sampai 22.00. Admin melayani chat WhatsApp 24 jam.",
 		},
 	];
 }
@@ -180,11 +168,11 @@ const serviceBlocks: CityInfoBlock[] = [
 	{
 		eyebrow: "PILIHAN SEWA FLEKSIBEL",
 		heading: "Pilihan Sewa Mobil di Malang dan Batu",
-		subheading: "Sesuaikan kebutuhan perjalanan Anda dengan paket fleksibel yang kami sediakan:",
+		subheading: "Pilih jenis layanan dan durasi sewa sesuai kebutuhan perjalanan Anda.",
 		items: [
 			{
 				title: "Lepas Kunci (Tanpa Sopir)",
-				text: "Mobil dikemudikan sendiri. Tersedia per 12 jam, bulanan, atau tahunan. Harga bergantung pada unit dan durasi. Sudah termasuk unit dan biaya cuci, tidak termasuk ongkos pengantaran.",
+				text: "Mobil dikemudikan sendiri. Tersedia per 12 jam, bulanan, atau tahunan. Harga bergantung pada unit dan durasi; biaya pengantaran dikonfirmasi admin sesuai titik serah-terima.",
 			},
 			{
 				title: "All In (Dengan Sopir)",
@@ -200,7 +188,7 @@ const serviceBlocks: CityInfoBlock[] = [
 			},
 		],
 		paragraphs: [
-			"Untuk Lepas Kunci, All In, dan Non All In, rute bebas lewat pilihan rute custom. Durasi lain bisa ditanyakan ke admin.",
+			"Rute dapat disesuaikan dengan kebutuhan. Cakupan rute dan biaya pengantaran bergantung pada titik perjalanan; konfirmasikan kepada admin. Durasi lain bisa ditanyakan ke admin.",
 		],
 	},
 ];
@@ -208,17 +196,16 @@ const serviceBlocks: CityInfoBlock[] = [
 const detailBlocks: CityInfoBlock[] = [
 	{
 		icon: "map",
-		heading: "Pengantaran Malang & Batu atau Ambil Unit di Batu",
+		heading: "Area Layanan Malang & Batu dan Titik Pengambilan",
 		paragraphs: [
-			"Unit dapat diantar ke lokasi di area layanan Malang dan Batu, atau diambil di garasi kami di kawasan Torongrejo, Kota Batu. Jangkauan dan biaya pengantaran bergantung pada titik serah-terima. Konfirmasikan detailnya kepada admin sebelum memesan.",
-			"Garasi kami berada di Kota Batu dan melayani area Malang.",
+			"Garasi Raincarnation berada di Torongrejo, Kota Batu. Unit dapat diantar di area layanan Malang dan Batu atau diambil di garasi. Titik serah-terima dan biaya pengantaran dikonfirmasi admin sesuai lokasi.",
 		],
 	},
 	{
 		icon: "file",
 		heading: "Syarat Sewa Mobil Lepas Kunci",
 		paragraphs: [
-			"Dokumen utama: KTP dan SIM A. Ada syarat tambahan dan deposit. Lepas Kunci tersedia per 12 jam, bulanan, dan tahunan. Untuk durasi lain, tanyakan ke admin.",
+			"Siapkan KTP dan SIM A yang masih berlaku. Syarat tambahan dan ketentuan deposit berlaku. Lepas Kunci tersedia per 12 jam, bulanan, dan tahunan; tarif bergantung pada unit.",
 		],
 		link: {
 			before: "Butuh syarat lengkapnya?",
@@ -254,8 +241,8 @@ function buildHeroFeatures(armada: Armada[]): FeatureItem[] {
 		},
 		{
 			icon: <CheckCircle className="size-5 text-primary" />,
-			tag: "Unit Matic",
-			title: "Tersedia",
+			tag: "Pilihan Armada",
+			title: "Matic & Listrik",
 		},
 		{
 			icon: <Clock className="size-5 text-primary" />,
@@ -362,9 +349,9 @@ export default async function SewaMobilMalangPage() {
 
 			<SewaMobilCityHero
 				badge="MELAYANI MALANG & BATU"
-				titleStart="Sewa Mobil Malang & Batu"
-				titleHighlight="Lepas Kunci atau dengan Sopir"
-				intro="Raincarnation menyediakan sewa mobil di Malang dan Batu, dengan sopir maupun lepas kunci. Tersedia paket harian serta sewa lepas kunci bulanan dan tahunan. Garasi kami berada di Kota Batu dan melayani pengantaran di area Malang. Tanyakan ketersediaan unit, tarif, dan titik pengantaran kepada admin melalui WhatsApp."
+				titleStart="Rental Mobil Malang"
+				titleHighlight="untuk Kebutuhan Perjalanan Anda"
+				intro="Halaman layanan Raincarnation untuk membantu pengecekan rute, pilihan unit, dan proses pemesanan di Malang dan Batu. Detail tarif, jadwal, serta ketersediaan unit mengikuti konfirmasi resmi admin."
 				whatsapp={whatsapp}
 				whatsappMessage="Halo Admin Raincarnation, saya ingin tanya sewa mobil di Malang dan Batu."
 				fleetAnchorId="#pilihan-armada"
@@ -381,15 +368,84 @@ export default async function SewaMobilMalangPage() {
 				armada={sortByLowestPrice(armada).slice(0, 3)}
 				whatsapp={whatsapp}
 				title="Pilihan Unit Sewa Mobil Malang & Batu"
-				description="Pilih unit sesuai jumlah penumpang dan bagasi, untuk lepas kunci maupun dengan sopir. Tanyakan ketersediaan dan tarifnya lewat WhatsApp."
+				description="Bandingkan kapasitas, bagasi, dan tarif unit untuk Lepas Kunci atau paket dengan sopir. Unit melayani kebutuhan perjalanan di Malang dan Batu; konfirmasikan ketersediaan serta titik antar melalui WhatsApp."
 				showCustomCard={false}
 			/>
 			<SewaMobilCityInfo blocks={detailBlocks} tone="low" />
 
+			<section className="w-full bg-surface py-space-xl">
+				<div className="mx-auto flex max-w-6xl flex-col gap-space-lg px-gutter">
+					<div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-space-sm text-center">
+						<span className="font-label-sm text-label-sm font-bold uppercase tracking-wider text-primary">
+							CARA PEMESANAN
+						</span>
+						<h2 className="font-headline-lg text-headline-lg font-extrabold tracking-tight text-on-surface">
+							Cara Memesan Sewa Mobil di Malang &amp; Batu
+						</h2>
+						<p className="font-body-md text-body-md leading-relaxed text-on-surface-variant">
+							Sampaikan layanan, rute, tanggal, durasi, dan titik serah-terima melalui WhatsApp. Admin akan mengecek cakupan, ketersediaan unit, tarif, serta biaya pengantaran.
+						</p>
+					</div>
+
+					<ol className="grid grid-cols-1 gap-space-md md:grid-cols-3">
+						<li className="rounded-2xl border border-surface-container-high/60 bg-surface-container-lowest p-space-md shadow-xs">
+							<span className="mb-space-xs flex size-8 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+								1
+							</span>
+							<h3 className="font-label-lg text-label-lg font-bold text-on-surface">
+								Pilih unit dan layanan
+							</h3>
+							<p className="mt-1 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+								Tentukan Lepas Kunci atau paket dengan sopir, lalu sampaikan pilihan atau kebutuhan unit.
+							</p>
+						</li>
+						<li className="rounded-2xl border border-surface-container-high/60 bg-surface-container-lowest p-space-md shadow-xs">
+							<span className="mb-space-xs flex size-8 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+								2
+							</span>
+							<h3 className="font-label-lg text-label-lg font-bold text-on-surface">
+								Kirim tanggal dan lokasi
+							</h3>
+							<p className="mt-1 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+								Sertakan rute, tanggal, durasi, dan titik antar atau pengambilan di garasi Batu.
+							</p>
+						</li>
+						<li className="rounded-2xl border border-surface-container-high/60 bg-surface-container-lowest p-space-md shadow-xs">
+							<span className="mb-space-xs flex size-8 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+								3
+							</span>
+							<h3 className="font-label-lg text-label-lg font-bold text-on-surface">
+								Konfirmasi dengan admin
+							</h3>
+							<p className="mt-1 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+								Admin mengonfirmasi cakupan rute, ketersediaan unit, tarif, dan biaya pengantaran sebelum pemesanan dilanjutkan.
+							</p>
+						</li>
+					</ol>
+
+					{whatsapp && (
+						<div className="flex justify-center">
+							<a
+								href={buildWhatsAppUrl(
+									whatsapp,
+									"Halo Admin Raincarnation, saya ingin memesan sewa mobil di Malang dan Batu.",
+								)}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-space-md py-3 font-label-md text-label-md font-bold text-on-primary shadow-sm transition-all hover:bg-primary/90 active:scale-[0.98] sm:w-auto"
+							>
+								<MessageSquareText size={18} aria-hidden="true" />
+								Tanya Admin via WhatsApp
+							</a>
+						</div>
+					)}
+				</div>
+			</section>
+
 			<SewaMobilFaq
 				items={buildFaqs(armada)}
 				heading="Pertanyaan Seputar Sewa Mobil Malang & Batu"
-				intro="Jawaban singkat seputar harga, syarat, dan pengantaran sewa mobil di Malang dan Batu."
+				intro="Cek ringkasan tarif, paket, persyaratan, dan area pengantaran."
 				tone="base"
 			/>
 		</main>

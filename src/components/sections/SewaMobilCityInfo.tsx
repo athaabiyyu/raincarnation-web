@@ -14,11 +14,15 @@ export type CityInfoBlock = {
 type SewaMobilCityInfoProps = {
 	blocks: CityInfoBlock[];
 	tone?: "surface" | "low";
+	sectionHeading?: string;
+	sectionIntro?: string;
 };
 
 export default function SewaMobilCityInfo({
 	blocks,
 	tone = "low",
+	sectionHeading,
+	sectionIntro,
 }: SewaMobilCityInfoProps) {
 	const bg = tone === "low" ? "bg-surface-container-low" : "bg-surface";
 
@@ -41,6 +45,19 @@ export default function SewaMobilCityInfo({
 	return (
 		<section className={`w-full ${bg} py-space-xl`}>
 			<div className="mx-auto flex max-w-6xl flex-col items-center gap-space-xl px-gutter">
+				{sectionHeading && (
+					<div className="flex w-full max-w-3xl flex-col items-center gap-space-sm text-center">
+						<h2 className="font-headline-lg text-headline-lg font-extrabold tracking-tight text-on-surface">
+							{sectionHeading}
+						</h2>
+						{sectionIntro && (
+							<p className="font-body-md text-body-md leading-relaxed text-on-surface-variant">
+								{sectionIntro}
+							</p>
+						)}
+					</div>
+				)}
+
 				{/* 1. SECTION DENGAN ITEMS (Pilihan Sewa Mobil - Rata Tengah) */}
 				{hasItemsBlocks.map((block) => (
 					<div

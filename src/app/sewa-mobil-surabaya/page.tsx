@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
-import SewaMobilCityHero from "@/components/sections/SewaMobilCityHero";
+import Link from "next/link";
+import {
+     CalendarDays,
+     ChevronRight,
+     MapPin,
+     MessageCircle,
+     Wallet,
+} from "lucide-react";
+import SewaMobilCityHero, {
+     type FeatureItem,
+} from "@/components/sections/SewaMobilCityHero";
 import SewaMobilCityInfo, {
      type CityInfoBlock,
 } from "@/components/sections/SewaMobilCityInfo";
@@ -14,6 +24,29 @@ import type { Armada } from "@/types/armada";
 const title = "Sewa Mobil Surabaya dengan Sopir, Harian | Raincarnation";
 const description =
      "Sewa mobil Surabaya dengan sopir, All In atau Non All In, harian. Diantar ke alamat atau diambil di Garasi Rungkut. Admin 24 jam via WhatsApp.";
+
+const surabayaHeroFeatures: FeatureItem[] = [
+     {
+          icon: <Wallet className="size-5 text-primary" />,
+          tag: "Paket",
+          title: "All In atau Non All In",
+     },
+     {
+          icon: <CalendarDays className="size-5 text-primary" />,
+          tag: "Durasi",
+          title: "Tarif dihitung per hari",
+     },
+     {
+          icon: <MapPin className="size-5 text-primary" />,
+          tag: "Penjemputan",
+          title: "Antar alamat atau Garasi Rungkut",
+     },
+     {
+          icon: <MessageCircle className="size-5 text-primary" />,
+          tag: "Pemesanan",
+          title: "Konfirmasi unit dan tarif via WhatsApp",
+     },
+];
 
 export const metadata: Metadata = {
      title,
@@ -54,81 +87,96 @@ function buildFaqs(armada: Armada[]): FaqItem[] {
      const allIn = price(armada.map((item) => item.acf?.harga_all_in));
      const nonAllIn = price(armada.map((item) => item.acf?.harga_non_all_in));
 
-     const dayParts: string[] = [];
-     if (allIn) dayParts.push(`All In per hari mulai ${allIn}.`);
-     if (nonAllIn) dayParts.push(`Non All In per hari mulai ${nonAllIn}.`);
-     dayParts.push(
-          "Harga tergantung unit. Tanyakan tarif terbaru ke admin lewat WhatsApp.",
-     );
+     const startingPrices: string[] = [];
+     if (allIn) startingPrices.push(`All In mulai ${allIn} per hari`);
+     if (nonAllIn) startingPrices.push(`Non All In mulai ${nonAllIn} per hari`);
+     const priceAnswer = startingPrices.length
+          ? `${startingPrices.join(". ")}. Tarif akhir bergantung pada unit dan rute. Konfirmasi ketersediaan serta biaya antar ke admin lewat WhatsApp.`
+          : "Tarif dihitung per hari dan bergantung pada unit serta rute. Konfirmasi harga dan ketersediaan ke admin lewat WhatsApp.";
 
      return [
           {
-               question: "Sewa mobil Surabaya 1 hari berapa?",
-               answer: dayParts.join(" "),
+               question: "Rental mobil Surabaya 1 hari berapa?",
+               answer: `Kedua paket menggunakan sopir. ${priceAnswer}`,
           },
           {
-               question: "Sewa mobil dengan sopir berapa?",
+               question: "Apa perbedaan paket All In dan Non All In?",
                answer:
-                    "Sopir sudah termasuk di All In dan Non All In. " +
-                    dayParts.join(" "),
+                    "All In mencakup unit, BBM, sopir, makan sopir, tol, dan parkir. Non All In mencakup unit, BBM, dan sopir; makan sopir, tol, serta parkir dibayar terpisah.",
           },
           {
-               question: "Apa beda All In dan Non All In?",
+               question: "Apakah mobil bisa diantar ke alamat di Surabaya?",
                answer:
-                    "All In sudah termasuk unit, BBM, sopir, makan sopir, tol, dan parkir. Non All In hanya unit, BBM, dan sopir.",
+                    "Unit dapat diantar ke alamat dalam area layanan atau diambil di Garasi Rungkut. Sampaikan alamat jemput kepada admin untuk memastikan cakupan layanan dan biaya antar.",
           },
           {
-               question: "Apakah mobil bisa diantar?",
+               question: "Apakah tersedia sewa mobil lepas kunci di Surabaya?",
                answer:
-                    "Bisa, atau diambil di Garasi Rungkut. Biaya antar dikonfirmasi admin lewat WhatsApp.",
+                    "Tidak. Layanan Lepas Kunci tersedia di Malang dan Batu, bukan di Surabaya.",
+               link: {
+                    label: "Lihat layanan sewa mobil Malang & Batu",
+                    href: "/sewa-mobil-malang",
+               },
           },
           {
-               question: "Apakah ada Lepas Kunci di Surabaya?",
+               question: "Informasi apa yang perlu disiapkan untuk memesan?",
                answer:
-                    "Belum. Lepas Kunci tersedia di Malang dan Batu. Lihat halaman Sewa Mobil Malang & Batu untuk detailnya.",
+                    "Kirim pilihan unit, paket, tanggal dan waktu, jumlah penumpang, serta titik jemput dan tujuan. Admin akan mengonfirmasi ketersediaan, tarif akhir, dan biaya antar melalui WhatsApp.",
           },
      ];
 }
 
-const serviceBlocks: CityInfoBlock[] = [
-     {
-          heading: "All In atau Non All In: Apa Bedanya?",
-          items: [
-               {
-                    title: "All In",
-                    text: "Harga per hari. Termasuk unit, BBM, sopir, makan sopir, tol, dan parkir.",
-               },
-               {
-                    title: "Non All In",
-                    text: "Harga per hari. Termasuk unit, BBM, dan sopir.",
-               },
-          ],
-          paragraphs: [
-               "Pada Non All In, tol dan parkir tidak termasuk dalam harga.",
-          ],
-     },
-];
+function buildServiceBlocks(armada: Armada[]): CityInfoBlock[] {
+     const allIn = price(armada.map((item) => item.acf?.harga_all_in));
+     const nonAllIn = price(armada.map((item) => item.acf?.harga_non_all_in));
+     const startingPrices: string[] = [];
+
+     if (allIn) startingPrices.push(`All In ${allIn}`);
+     if (nonAllIn) startingPrices.push(`Non All In ${nonAllIn}`);
+
+     const priceIntro =
+          startingPrices.length > 0
+               ? `Tarif sewa mobil Surabaya dengan sopir dihitung per hari. Harga mulai ${startingPrices.join(" dan ")} per hari, bergantung pada unit. Konfirmasi tarif akhir, ketersediaan, dan biaya antar sebelum memesan.`
+               : "Tarif sewa mobil Surabaya dengan sopir dihitung per hari dan bergantung pada unit. Konfirmasi tarif akhir, ketersediaan, dan biaya antar sebelum memesan.";
+
+     return [
+          {
+               heading: "Harga dan Paket Sewa Mobil Surabaya",
+               subheading: priceIntro,
+               items: [
+                    {
+                         title: "All In",
+                         text: "Tarif per hari sudah mencakup unit, BBM, sopir, makan sopir, tol, dan parkir.",
+                    },
+                    {
+                         title: "Non All In",
+                         text: "Tarif per hari mencakup unit, BBM, dan sopir. Makan sopir, tol, dan parkir dibayar terpisah.",
+                    },
+               ],
+          },
+     ];
+}
 
 const detailBlocks: CityInfoBlock[] = [
      {
-          heading: "Sewa Mobil Surabaya ke Malang",
+          heading: "Perjalanan dengan Mobil Privat ke Luar Kota",
           paragraphs: [
-               "Perjalanan dari Surabaya ke Malang atau kota lain bisa memakai pilihan rute custom pada All In dan Non All In. Rute bebas, dan admin akan mengonfirmasi tarif serta ketersediaan unit via WhatsApp.",
+               "Untuk perjalanan privat dari Surabaya ke Malang atau tujuan lain, sampaikan titik jemput, tujuan, tanggal, dan durasi kepada admin. Admin akan mengonfirmasi rute yang dilayani, ketersediaan unit, serta tarif sebelum pemesanan.",
           ],
           link: {
-               before: "Untuk kursi per orang, lihat",
+               before: "Jika hanya membutuhkan kursi per orang, lihat",
                label: "Travel Surabaya Malang",
                href: "/travel/surabaya-malang",
           },
      },
      {
-          heading: "Diantar ke Alamat atau Ambil di Garasi Rungkut",
+          heading: "Diantar ke Alamat atau Dijemput di Garasi Rungkut",
           paragraphs: [
-               "Unit bisa diantar ke alamat pelanggan di area layanan, atau diambil langsung di Garasi Surabaya, Jl. Baruk Barat VIII No.A-103, Kedung Baruk, Rungkut. Biaya antar dikonfirmasi admin lewat WhatsApp.",
+               "Unit dapat diantar ke alamat dalam area layanan Surabaya atau diambil di Garasi Surabaya, Jl. Baruk Barat VIII No.A-103, Kedung Baruk, Rungkut. Sampaikan alamat jemput kepada admin untuk memastikan cakupan layanan dan biaya antar.",
           ],
           link: {
-               before: "Butuh lepas kunci?",
-               label: "Lihat layanan di Malang & Batu",
+               before: "Lepas Kunci tersedia di",
+               label: "Malang & Batu",
                href: "/sewa-mobil-malang",
           },
      },
@@ -140,15 +188,10 @@ export default async function SewaMobilSurabayaPage() {
           loadArmada(),
      ]);
      const whatsapp = config.contact?.whatsapp ?? "";
-     const telephone = whatsapp
-          ? whatsapp.startsWith("+")
-               ? whatsapp
-               : `+${whatsapp}`
-          : undefined;
 
      const serviceLd = {
           "@context": "https://schema.org",
-          "@type": "TransportationService",
+          "@type": "Service",
           name: "Sewa Mobil Surabaya dengan Sopir - Raincarnation",
           serviceType: "Sewa mobil dengan sopir",
           description,
@@ -172,17 +215,7 @@ export default async function SewaMobilSurabayaPage() {
                ],
           },
           provider: {
-               "@type": "LocalBusiness",
                "@id": `${siteConfig.url}/#business`,
-               name: siteConfig.name,
-               image: `${siteConfig.url}/images/interior-armada.webp`,
-               telephone,
-               address: {
-                    "@type": "PostalAddress",
-                    addressLocality: "Batu",
-                    addressRegion: "Jawa Timur",
-                    addressCountry: "ID",
-               },
           },
      };
 
@@ -226,29 +259,70 @@ export default async function SewaMobilSurabayaPage() {
                     }}
                />
 
+               <nav
+                    aria-label="Breadcrumb"
+                    className="mx-auto max-w-6xl px-gutter pt-space-md"
+               >
+                    <ol className="flex items-center gap-1.5 text-xs text-on-surface-variant sm:text-sm">
+                         <li className="shrink-0">
+                              <Link href="/" className="hover:text-primary hover:underline">
+                                   Beranda
+                              </Link>
+                         </li>
+                         <li aria-hidden="true" className="shrink-0">
+                              <ChevronRight className="h-3.5 w-3.5" />
+                         </li>
+                         <li className="shrink-0">
+                              <Link
+                                   href="/sewa-mobil"
+                                   className="hover:text-primary hover:underline"
+                              >
+                                   Sewa Mobil
+                              </Link>
+                         </li>
+                         <li aria-hidden="true" className="shrink-0">
+                              <ChevronRight className="h-3.5 w-3.5" />
+                         </li>
+                         <li
+                              aria-current="page"
+                              className="min-w-0 truncate font-semibold text-on-surface"
+                         >
+                              Sewa Mobil Surabaya
+                         </li>
+                    </ol>
+               </nav>
+
                <SewaMobilCityHero
-                    badge="RENTAL MOBIL TERPERCAYA DI SURABAYA"
+                    badge="SEWA & RENTAL MOBIL SURABAYA"
                     titleStart="Sewa Mobil Surabaya"
                     titleHighlight="dengan Sopir"
-                    intro="Raincarnation melayani sewa mobil dengan sopir di Surabaya, harian, dengan pilihan All In atau Non All In. Garasi kami ada di Rungkut, Kota Surabaya. Unit matic tersedia, dan setiap unit dicek sebelum berangkat. Admin bisa dihubungi 24 jam lewat WhatsApp."
+                    intro="Butuh sewa mobil Surabaya dengan sopir untuk perjalanan harian? Pilih paket All In atau Non All In. Unit dapat diantar ke alamat dalam area layanan atau diambil di Garasi Rungkut. Tarif dan ketersediaan dikonfirmasi melalui WhatsApp."
                     whatsapp={whatsapp}
                     whatsappMessage="Halo Admin Raincarnation, saya ingin tanya sewa mobil di Surabaya."
                     fleetAnchorId="#pilihan-armada"
+                    features={surabayaHeroFeatures}
                />
 
-               <SewaMobilCityInfo blocks={serviceBlocks} tone="low" />
+               <SewaMobilCityInfo blocks={buildServiceBlocks(armada)} tone="low" />
                <SewaMobilFleet
                     armada={armada}
                     whatsapp={whatsapp}
+                    showLepasKunciPrice={false}
+                    showNonAllInPrice={true}
                     title="Pilihan Unit Sewa Mobil Surabaya"
                     description="Pilih unit sesuai jumlah penumpang dan bagasi, dengan sopir. Tanyakan ketersediaan dan tarifnya lewat WhatsApp."
                />
-               <SewaMobilCityInfo blocks={detailBlocks} tone="low" />
+               <SewaMobilCityInfo
+                    blocks={detailBlocks}
+                    tone="low"
+                    sectionHeading="Rute dan Penjemputan di Surabaya"
+                    sectionIntro="Layanan mobil privat dengan sopir untuk perjalanan harian. Bagikan titik jemput dan tujuan agar admin dapat mengonfirmasi rute, ketersediaan unit, serta biaya antar."
+               />
 
                <SewaMobilFaq
                     items={buildFaqs(armada)}
                     heading="Pertanyaan Seputar Sewa Mobil Surabaya"
-                    intro="Jawaban singkat seputar harga, perbedaan paket, dan pengantaran sewa mobil di Surabaya."
+                    intro="Jawaban tentang tarif harian, isi paket, pengantaran, dan cara memesan."
                />
           </main>
      );

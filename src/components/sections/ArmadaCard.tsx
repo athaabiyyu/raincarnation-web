@@ -21,7 +21,9 @@ type ArmadaCardProps = {
      item: Armada;
      whatsapp: string;
      imageSizes: string;
+     showLepasKunciPrice?: boolean;
      showAllInPrice?: boolean;
+     showNonAllInPrice?: boolean;
 };
 
 function renderLabelBadge(label: string) {
@@ -55,6 +57,9 @@ export default function ArmadaCard({
      item,
      whatsapp,
      imageSizes,
+     showLepasKunciPrice = true,
+     showAllInPrice = true,
+     showNonAllInPrice = false,
 }: ArmadaCardProps) {
      const name = capitalizeFirst(decodeHtml(item.title));
      const label = capitalizeFirst(decodeHtml(item.acf?.label ?? ""));
@@ -62,13 +67,27 @@ export default function ArmadaCard({
      const seats = capitalizeFirst(decodeHtml(item.acf?.jumlah_penumpang ?? ""));
      const luggage = capitalizeFirst(decodeHtml(item.acf?.koper ?? ""));
 
-     const hasLepasKunci = Number(item.acf?.harga) > 0;
-     const hasAllIn = Number(item.acf?.harga_all_in) > 0;
+     const hasLepasKunci =
+          showLepasKunciPrice && Number(item.acf?.harga) > 0;
+     const hasAllIn = showAllInPrice && Number(item.acf?.harga_all_in) > 0;
+     const hasNonAllIn =
+          showNonAllInPrice && Number(item.acf?.harga_non_all_in) > 0;
      const price = hasLepasKunci ? formatPrice(item.acf?.harga) : null;
      const priceAllIn = hasAllIn ? formatPrice(item.acf?.harga_all_in) : null;
+     const priceNonAllIn = hasNonAllIn
+          ? formatPrice(item.acf?.harga_non_all_in)
+          : null;
      const showLepasKunci = Boolean(price);
      const showAllIn = Boolean(priceAllIn);
-     const hasAnyPrice = showLepasKunci || showAllIn;
+     const showNonAllIn = Boolean(priceNonAllIn);
+     const visiblePriceCount = [
+          showLepasKunci,
+          showAllIn,
+          showNonAllIn,
+     ].filter(Boolean).length;
+     const priceGridColumns =
+          visiblePriceCount === 2 ? "grid-cols-2" : "grid-cols-1";
+     const hasAnyPrice = visiblePriceCount > 0;
      const rawImageUrl = item.featured_image?.url;
      const imageUrl = rawImageUrl ? rawImageUrl.replace(/^http:\/\//i, "https://") : undefined;
 
@@ -133,10 +152,7 @@ export default function ArmadaCard({
                                    </div>
 
                                    {/* Grid Opsi Harga */}
-                                   <div
-                                        className={`grid gap-2.5 ${showLepasKunci && showAllIn ? "grid-cols-2" : "grid-cols-1"
-                                             }`}
-                                   >
+                                   <div className={`grid gap-2.5 ${priceGridColumns}`}>
                                         {/* Opsi 1: Lepas Kunci */}
                                         {showLepasKunci && (
                                              <div className="relative flex flex-col justify-between rounded-2xl border border-surface-container-high/60 bg-surface-container-lowest p-3 shadow-sm">
@@ -170,6 +186,24 @@ export default function ArmadaCard({
                                                        </div>
                                                   </div>
                                                   <span className="mt-1 text-[10px] text-primary">per hari (fullday)</span>
+                                             </div>
+                                        )}
+
+                                        {/* Opsi 3: Non All In */}
+                                        {showNonAllIn && (
+                                             <div className="relative flex flex-col justify-between rounded-2xl border border-surface-container-high/60 bg-surface-container-lowest p-3 shadow-sm">
+                                                  <div>
+                                                       <div className="flex items-center justify-between gap-1">
+                                                            <span className="text-xs font-bold text-on-surface">Non All In</span>
+                                                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold text-slate-700">
+                                                                 + Driver
+                                                            </span>
+                                                       </div>
+                                                       <div className="mt-2 text-base font-extrabold text-on-surface">
+                                                            {priceNonAllIn}
+                                                       </div>
+                                                  </div>
+                                                  <span className="mt-1 text-[10px] text-on-surface-variant">per hari (fullday)</span>
                                              </div>
                                         )}
                                    </div>

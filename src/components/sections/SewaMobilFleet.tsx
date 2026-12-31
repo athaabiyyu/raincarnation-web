@@ -15,6 +15,9 @@ type SewaMobilFleetProps = {
 	title?: string;
 	description?: string;
 	showCustomCard?: boolean;
+	showLepasKunciPrice?: boolean;
+	showAllInPrice?: boolean;
+	showNonAllInPrice?: boolean;
 };
 
 export default function SewaMobilFleet({
@@ -23,6 +26,9 @@ export default function SewaMobilFleet({
 	title,
 	description,
 	showCustomCard = true,
+	showLepasKunciPrice = true,
+	showAllInPrice = true,
+	showNonAllInPrice = false,
 }: SewaMobilFleetProps) {
 	if (armada.length === 0) return null;
 
@@ -52,6 +58,9 @@ export default function SewaMobilFleet({
 							item={item}
 							whatsapp={whatsapp}
 							imageSizes={IMAGE_SIZES}
+							showLepasKunciPrice={showLepasKunciPrice}
+							showAllInPrice={showAllInPrice}
+							showNonAllInPrice={showNonAllInPrice}
 						/>
 					))}
 
