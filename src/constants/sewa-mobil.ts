@@ -169,7 +169,7 @@ export const sewaMobilPackageConfig = {
                routes: sewaMobilCityRoutes,
                customRouteLabel: "Custom rute",
                includes: ["Unit", "BBM", "Driver"],
-               excludes: [] as string[],
+               excludes: ["Makan driver", "Tol", "Parkir"],
           },
           {
                kind: "lepas-kunci" as SewaMobilPackageKind,

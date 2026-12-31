@@ -180,7 +180,7 @@ const serviceBlocks: CityInfoBlock[] = [
 			},
 			{
 				title: "Non All In (Dengan Sopir)",
-				text: "Sewa mobil dengan sopir, harga per hari. Termasuk unit, BBM, dan sopir. Tol dan parkir tidak termasuk.",
+				text: "Sewa mobil dengan sopir, harga per hari. Termasuk unit, BBM, dan sopir. Makan sopir, tol, dan parkir tidak termasuk.",
 			},
 			{
 				title: "Carter Drop Off 1 Arah",
@@ -371,7 +371,11 @@ export default async function SewaMobilMalangPage() {
 				description="Bandingkan kapasitas, bagasi, dan tarif unit untuk Lepas Kunci atau paket dengan sopir. Unit melayani kebutuhan perjalanan di Malang dan Batu; konfirmasikan ketersediaan serta titik antar melalui WhatsApp."
 				showCustomCard={false}
 			/>
-			<SewaMobilCityInfo blocks={detailBlocks} tone="low" />
+			<SewaMobilCityInfo
+				blocks={detailBlocks}
+				tone="low"
+				sectionHeading="Area Layanan dan Persyaratan Sewa"
+			/>
 
 			<section className="w-full bg-surface py-space-xl">
 				<div className="mx-auto flex max-w-6xl flex-col gap-space-lg px-gutter">
