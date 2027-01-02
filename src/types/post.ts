@@ -1,5 +1,7 @@
 export type PostAcf = {
      kata_kunci_utama?: string;
+     seo_title?: string;
+     meta_description?: string;
 };
 
 export type PostCategory = {

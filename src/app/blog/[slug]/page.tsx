@@ -28,6 +28,16 @@ function postImage(post: Post): string {
      return raw ? raw.replace(/^http:\/\//i, "https://") : FALLBACK_IMAGE;
 }
 
+function seoTitle(post: Post): string {
+     return decodeHtml(post.acf?.seo_title?.trim() || post.title);
+}
+
+function seoDescription(post: Post): string | undefined {
+     return decodeHtml(
+          post.acf?.meta_description?.trim() || post.excerpt || "",
+     ) || undefined;
+}
+
 function formatDate(value?: string): string {
      if (!value) return "";
      const date = new Date(value);
@@ -51,8 +61,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
      const post = posts.find((item) => item.slug === slug);
      if (!post) return {};
 
-     const title = decodeHtml(post.title);
-     const description = post.excerpt ? decodeHtml(post.excerpt) : undefined;
+     const title = seoTitle(post);
+     const description = seoDescription(post);
      const image = postImage(post);
 
      return {
@@ -87,6 +97,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
      if (!post) notFound();
 
      const title = decodeHtml(post.title);
+     const description = seoDescription(post);
      const category = decodeHtml(post.categories?.[0]?.name ?? "");
      const dateLabel = formatDate(post.date);
      const image = postImage(post);
@@ -96,7 +107,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
           "@context": "https://schema.org",
           "@type": "Article",
           headline: title,
-          description: post.excerpt ? decodeHtml(post.excerpt) : undefined,
+          description,
           image: [image],
           datePublished: post.date,
           dateModified: post.modified ?? post.date,
